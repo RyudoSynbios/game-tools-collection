@@ -4,7 +4,7 @@ import type { Item, ItemChecksum } from "$lib/types";
 
 import { checksumShifts } from "../utils";
 
-export function crystalParseItemAdaptater(item: Item): Item {
+export function crystalParseItemAdapter(item: Item): Item {
   if (item.type === "bitflags") {
     item.flags.forEach((flag) => {
       flag.offset = getShift(flag.offset);

@@ -1,6 +1,6 @@
 import {
   checkNextHiddenFlags,
-  copyInt,
+  copyBytes,
   getInt,
   setInt,
   setString,
@@ -125,7 +125,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
   if ("id" in item && item.id?.match(/header-/)) {
     const itemInt = item as ItemInt;
 
-    copyInt(itemInt.offset, itemInt.offset + 0xe0);
+    copyBytes(itemInt.offset, itemInt.offset + 0xe0);
   } else if ("id" in item && item.id?.match(/yellowLums-/)) {
     const itemBitflags = item as ItemBitflags;
 

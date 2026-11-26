@@ -25,8 +25,8 @@ import type {
   Resource,
 } from "$lib/types";
 
-import { finalMixParseItemAdaptater } from "./utils/finalmix";
-import { japanParseItemAdaptater } from "./utils/japan";
+import { finalMixParseItemAdapter } from "./utils/finalmix";
+import { japanParseItemAdapter } from "./utils/japan";
 import { abilityList, itemList, minigames } from "./utils/resource";
 
 let hdRemixFile: HDReMIXSave;
@@ -143,9 +143,9 @@ export function overrideParseItem(item: Item): Item {
   }
 
   if ($gameRegion === 2) {
-    return japanParseItemAdaptater(item);
+    return japanParseItemAdapter(item);
   } else if ($gameRegion === 7) {
-    return finalMixParseItemAdaptater(item);
+    return finalMixParseItemAdapter(item);
   }
 
   return item;

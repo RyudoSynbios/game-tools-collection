@@ -1,4 +1,4 @@
-import { copyInt, getInt, getString } from "$lib/utils/bytes";
+import { copyBytes, getInt, getString } from "$lib/utils/bytes";
 import { formatChecksum } from "$lib/utils/checksum";
 import { capitalize } from "$lib/utils/format";
 
@@ -59,7 +59,7 @@ export function overrideParseContainerItemsShifts(
 
 export function afterSetInt(item: Item, flag: ItemBitflag): void {
   if ("id" in item && item.id?.match(/powerStars/)) {
-    copyInt(flag.offset, flag.offset + 0x1, 0x1);
+    copyBytes(flag.offset, flag.offset + 0x1, 0x1);
   }
 }
 

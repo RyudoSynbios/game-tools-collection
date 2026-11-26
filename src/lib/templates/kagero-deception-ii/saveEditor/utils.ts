@@ -1,7 +1,7 @@
 import { get } from "svelte/store";
 
 import { dataView, dataViewAlt, gameRegion } from "$lib/stores";
-import { copyInt, getInt, setInt, setString } from "$lib/utils/bytes";
+import { copyBytes, getInt, setInt, setString } from "$lib/utils/bytes";
 import {
   customGetRegions,
   getRegionSaves,
@@ -13,7 +13,7 @@ import { getClosestItem } from "$lib/utils/parser";
 
 import type { Item, ItemContainer, ItemInt, ItemString } from "$lib/types";
 
-import { japanParseItemAdaptater } from "./utils/japan";
+import { japanParseItemAdapter } from "./utils/japan";
 import { chapterList } from "./utils/resource";
 
 export function beforeInitDataView(dataView: DataView): DataView {
@@ -36,7 +36,7 @@ export function overrideParseItem(item: Item): Item {
   const $gameRegion = get(gameRegion);
 
   if ($gameRegion === 2) {
-    return japanParseItemAdaptater(item);
+    return japanParseItemAdapter(item);
   }
 
   return item;
@@ -91,7 +91,7 @@ export function afterSetInt(item: Item): void {
     const { offset: offsetSrc, length } = itemString;
     const { offset: offsetDst } = spItem;
 
-    copyInt(offsetSrc, offsetDst, length, $dataViewAlt.saves, "saves");
+    copyBytes(offsetSrc, offsetDst, length, $dataViewAlt.saves, "saves");
   } else if ("id" in item && item.id === "chapter") {
     const itemInt = item as ItemInt;
 

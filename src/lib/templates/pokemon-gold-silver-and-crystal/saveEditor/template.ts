@@ -32,22 +32,15 @@ const template: GameJson = {
   },
   items: [
     {
-      type: "section",
-      flex: true,
-      hidden: true,
-      items: [
-        {
-          id: "checksum",
-          name: "Checksum",
-          offset: 0x2d69,
-          type: "checksum",
-          dataType: "uint16",
-          control: {
-            offsetStart: 0x2009,
-            offsetEnd: 0x2d68,
-          },
-        },
-      ],
+      id: "checksum",
+      name: "Checksum",
+      offset: 0x2d69,
+      type: "checksum",
+      dataType: "uint16",
+      control: {
+        offsetStart: 0x2009,
+        offsetEnd: 0x2d68,
+      },
     },
     {
       type: "tabs",
@@ -841,7 +834,7 @@ const template: GameJson = {
                   ],
                 },
                 {
-                  name: "Pokéballs",
+                  name: "Poké Balls",
                   items: [
                     {
                       id: "itemSlots",

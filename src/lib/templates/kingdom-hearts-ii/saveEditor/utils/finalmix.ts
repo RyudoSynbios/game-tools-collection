@@ -11,7 +11,7 @@ import type {
 
 import { materials, synthesisRecipes, treasures } from "./resource";
 
-export function finalMixParseItemAdaptater(item: Item): Item {
+export function finalMixParseItemAdapter(item: Item): Item {
   if (!("id" in item) || !item.id?.match(/finalMixNoShift/)) {
     if (item.type === "bitflags") {
       item.flags.forEach((flag) => {

@@ -4,7 +4,7 @@ import { dataView, gameRegion } from "$lib/stores";
 import {
   bitToOffset,
   checkNextHiddenFlags,
-  copyInt,
+  copyBytes,
   getInt,
   getIntFromItem,
   setInt,
@@ -264,14 +264,14 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
 
     // prettier-ignore
     if (item.id === "saves") {
-      copyInt(itemInt.offset, itemSp.offset, 0x2);
+      copyBytes(itemInt.offset, itemSp.offset, 0x2);
     } else {
       const itemSection1 = itemInt.parent as ItemSection;
       const itemLocation = getItem("location", itemSection1.parent!.items) as ItemInt;
 
-      copyInt(itemLocation.offset + 0x1ac, itemSp.offset + 0x4, 0x4); // Playtime (2)
-      copyInt(itemLocation.offset + 0x4, itemSp.offset + 0xa); // Location
-      copyInt(itemLocation.offset + 0x1b8, itemSp.offset + 0xb); // Mode + Playtime (1) + Hyper Blaster Power Up
+      copyBytes(itemLocation.offset + 0x1ac, itemSp.offset + 0x4, 0x4); // Playtime (2)
+      copyBytes(itemLocation.offset + 0x4, itemSp.offset + 0xa); // Location
+      copyBytes(itemLocation.offset + 0x1b8, itemSp.offset + 0xb); // Mode + Playtime (1) + Hyper Blaster Power Up
     }
   }
 }

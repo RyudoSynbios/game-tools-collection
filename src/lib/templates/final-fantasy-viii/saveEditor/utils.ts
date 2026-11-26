@@ -3,7 +3,7 @@ import { get } from "svelte/store";
 import { gamePlatform, gameRegion } from "$lib/stores";
 import {
   bitToOffset,
-  copyInt,
+  copyBytes,
   getInt,
   getString,
   setInt,
@@ -532,7 +532,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
 
     const [shift] = item.id.splitInt();
 
-    copyInt(itemInt.offset, itemInt.offset + shift);
+    copyBytes(itemInt.offset, itemInt.offset + shift);
   } else if ("id" in item && item.id === "disc") {
     const itemInt = item as ItemInt;
 
@@ -736,7 +736,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
 
     // Copy value in duplicate field
 
-    copyInt(offset + index * 0x98, offset + 0x85c + index * 0x2, 0x2);
+    copyBytes(offset + index * 0x98, offset + 0x85c + index * 0x2, 0x2);
 
     // Calculate total killed
 

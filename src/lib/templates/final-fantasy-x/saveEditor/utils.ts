@@ -3,7 +3,7 @@ import { get } from "svelte/store";
 import { dataView, fileName, gamePlatform, gameRegion } from "$lib/stores";
 import {
   bitToOffset,
-  copyInt,
+  copyBytes,
   getInt,
   getString,
   setInt,
@@ -358,7 +358,7 @@ export function afterSetInt(item: Item): void {
   if ("id" in item && item.id === "playtime") {
     const itemInt = item as ItemInt;
 
-    copyInt(itemInt.offset, itemInt.offset - 0xec, 0x4);
+    copyBytes(itemInt.offset, itemInt.offset - 0xec, 0x4);
   } else if ("id" in item && item.id === "location") {
     const itemInt = item as ItemInt;
 
@@ -382,7 +382,7 @@ export function afterSetInt(item: Item): void {
         `mainCharacterName-${slotIndex}`,
       ) as ItemString;
 
-      copyInt(itemString.offset, savePreviewItem.offset, 0xc);
+      copyBytes(itemString.offset, savePreviewItem.offset, 0xc);
     }
   } else if ("id" in item && item.id?.match(/overdriveMode-/)) {
     const itemInt = item as ItemInt;

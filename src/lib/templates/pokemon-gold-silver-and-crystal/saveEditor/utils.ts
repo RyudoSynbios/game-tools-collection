@@ -1,7 +1,7 @@
 import { get } from "svelte/store";
 
 import { gameRegion, gameTemplate } from "$lib/stores";
-import { copyInt, getInt, getString, setInt } from "$lib/utils/bytes";
+import { copyBytes, getInt, getString, setInt } from "$lib/utils/bytes";
 import { formatChecksum } from "$lib/utils/checksum";
 import { clone } from "$lib/utils/format";
 import { getItem, updateResources } from "$lib/utils/parser";
@@ -14,16 +14,15 @@ import type {
   ItemChecksum,
   ItemContainer,
   ItemInt,
-  ItemSection,
   ItemString,
   ItemTabs,
   Resource,
 } from "$lib/types";
 
-import { crystalParseItemAdaptater } from "./utils/crystal";
+import { crystalParseItemAdapter } from "./utils/crystal";
 import {
-  japanParseContainerAdaptater,
-  japanParseItemAdaptater,
+  japanParseContainerAdapter,
+  japanParseItemAdapter,
   japanShift,
 } from "./utils/japan";
 import { moveList, pokemonList } from "./utils/resource";
@@ -40,10 +39,8 @@ export let isCrystal = false;
 export function overrideGetRegions(dataView: DataView): string[] {
   const $gameTemplate = get(gameTemplate);
 
-  const itemSection = $gameTemplate.items[0] as ItemSection;
-
   for (let i = 0x0; i < 0x4; i += 0x1) {
-    const itemChecksum = clone(itemSection.items[0]) as ItemChecksum;
+    const itemChecksum = clone($gameTemplate.items[0]) as ItemChecksum;
 
     itemChecksum.offset += checksumShifts[i].offset;
     itemChecksum.control.offsetEnd += checksumShifts[i].offsetEnd;
@@ -87,9 +84,9 @@ export function overrideParseItem(item: Item): Item {
   }
 
   if ($gameRegion === 1) {
-    return japanParseItemAdaptater(item);
+    return japanParseItemAdapter(item);
   } else if (isCrystal) {
-    return crystalParseItemAdaptater(item);
+    return crystalParseItemAdapter(item);
   }
 
   return item;
@@ -106,7 +103,7 @@ export function overrideParseContainerItemsShifts(
     return [true, [...shifts, 0x2000 + (index - 0x7) * item.length]];
   }
 
-  return japanParseContainerAdaptater(item, shifts, index);
+  return japanParseContainerAdapter(item, shifts, index);
 }
 
 export function overrideItem(item: Item): Item {
@@ -691,7 +688,7 @@ export function afterSetInt(item: Item): void {
   } else if ("id" in item && item.id === "playerGender") {
     const itemInt = item as ItemInt;
 
-    copyInt(itemInt.offset, itemInt.offset - 0x1dd3 - japanShift(0x41e1));
+    copyBytes(itemInt.offset, itemInt.offset - 0x1dd3 - japanShift(0x41e1));
   } else if ("id" in item && item.id === "itemSlots") {
     const itemInt = item as ItemInt;
 
@@ -892,14 +889,14 @@ function initPokemon(type: string, offset: number, index: number): void {
   const noIdOffsetSrc = nameItem.offset - 0x2;
 
   setInt(pokemonOffset, "uint8", 0x50); // Pokémon Name
-  copyInt(trainerOffsetSrc, trainerDstOffset, nameItem.length); // Trainer Name
+  copyBytes(trainerOffsetSrc, trainerDstOffset, nameItem.length); // Trainer Name
 
   setInt(offset + 0x1, "uint8", 0x0); // Held Item
   setInt(offset + 0x2, "uint8", 0x0); // Move 1
   setInt(offset + 0x3, "uint8", 0x0); // Move 2
   setInt(offset + 0x4, "uint8", 0x0); // Move 3
   setInt(offset + 0x5, "uint8", 0x0); // Move 4
-  copyInt(noIdOffsetSrc, offset + 0x6, 0x2); // No ID
+  copyBytes(noIdOffsetSrc, offset + 0x6, 0x2); // No ID
   setInt(offset + 0x8, "uint24", 0x0, { bigEndian: true }); // Experience
   setInt(offset + 0xb, "uint16", 0x0, { bigEndian: true }); // HP EV
   setInt(offset + 0xd, "uint16", 0x0, { bigEndian: true }); // Attack EV
@@ -980,7 +977,7 @@ export function onPokemonChange(tabIndex: number, itemId: string): void {
     `pokemonPreview-${type}-${tabIndex}`,
   ) as ItemInt;
 
-  copyInt(pokemonItemSrc.offset, pokemonItemDst.offset);
+  copyBytes(pokemonItemSrc.offset, pokemonItemDst.offset);
 }
 
 export function updatePokemonNames(type: string): void {

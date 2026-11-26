@@ -1,6 +1,6 @@
 import type { Item, ItemString } from "$lib/types";
 
-export function japanParseItemAdaptater(item: Item): Item {
+export function japanParseItemAdapter(item: Item): Item {
   if (item.type === "checksum") {
     return item;
   }

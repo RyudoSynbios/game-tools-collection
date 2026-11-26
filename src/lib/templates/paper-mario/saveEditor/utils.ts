@@ -1,4 +1,4 @@
-import { copyInt, getBitflag, getInt, setInt } from "$lib/utils/bytes";
+import { copyBytes, getBitflag, getInt, setInt } from "$lib/utils/bytes";
 import { formatChecksum } from "$lib/utils/checksum";
 import { byteswapDataView, getHeaderShift } from "$lib/utils/common/nintendo64";
 import { getShift } from "$lib/utils/parser";
@@ -270,7 +270,7 @@ export function overrideSetInt(
     return true;
   } else if ("id" in item && item.id === "relatedStarPieces") {
     // Fake update to force checkboxes to keep their initial state
-    copyInt(0x0, 0x0);
+    copyBytes(0x0, 0x0);
 
     return true;
   }

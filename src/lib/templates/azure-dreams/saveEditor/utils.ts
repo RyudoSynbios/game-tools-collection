@@ -1,7 +1,7 @@
 import { get } from "svelte/store";
 
 import { gameRegion } from "$lib/stores";
-import { copyInt, getInt, getString, setInt } from "$lib/utils/bytes";
+import { copyBytes, getInt, getString, setInt } from "$lib/utils/bytes";
 import { formatChecksum } from "$lib/utils/checksum";
 import { clone, isInRange } from "$lib/utils/format";
 import { getItem, getShift, updateResources } from "$lib/utils/parser";
@@ -212,7 +212,7 @@ export function afterSetInt(item: Item): void {
 
     if (type) {
       if (type === "kou") {
-        copyInt(itemString.offset - 0x1, itemString.offset - 0x21, 0x9);
+        copyBytes(itemString.offset - 0x1, itemString.offset - 0x21, 0x9);
       }
 
       updateFamiliarNames(slotIndex);
@@ -248,7 +248,7 @@ export function afterSetInt(item: Item): void {
   } else if ("id" in item && item.id === "highestFloor") {
     const itemInt = item as ItemInt;
 
-    copyInt(itemInt.offset, itemInt.offset + 0x5fe);
+    copyBytes(itemInt.offset, itemInt.offset + 0x5fe);
   } else if ("id" in item && item.id === "houseSize") {
     const itemInt = item as ItemInt;
 
@@ -395,7 +395,7 @@ function updateParty(): void {
           offsetDst += 0x60;
         }
 
-        copyInt(offsetSrc, offsetDst, 0x3f);
+        copyBytes(offsetSrc, offsetDst, 0x3f);
 
         count += 1;
       }

@@ -3,7 +3,7 @@ import { get } from "svelte/store";
 import { fileName } from "$lib/stores";
 import {
   checkNextHiddenFlags,
-  copyInt,
+  copyBytes,
   getInt,
   getIntFromItem,
   setInt,
@@ -356,7 +356,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
 
     const offset = itemBitflags.flags[0].offset - 0x3;
 
-    copyInt(offset, offset - 0x10, 0x8);
+    copyBytes(offset, offset - 0x10, 0x8);
   }
 }
 

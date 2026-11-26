@@ -1,4 +1,4 @@
-import { bitToOffset, copyInt, getInt, setInt } from "$lib/utils/bytes";
+import { bitToOffset, copyBytes, getInt, setInt } from "$lib/utils/bytes";
 import { formatChecksum, generateCrcCcitt } from "$lib/utils/checksum";
 import { getHeaderShift } from "$lib/utils/common/nintendoDs";
 import { getShift } from "$lib/utils/parser";
@@ -134,7 +134,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
 
     updateMainProgression(offset);
   } else if ("id" in item && item.id === "chaosEmeralds") {
-    copyInt(flag.offset, flag.offset + 0x58);
+    copyBytes(flag.offset, flag.offset + 0x58);
 
     updateMainProgression(flag.offset - 0x5);
   }

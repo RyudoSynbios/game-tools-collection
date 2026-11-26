@@ -1,7 +1,7 @@
 import { get } from "svelte/store";
 
 import { gameRegion, gameTemplate } from "$lib/stores";
-import { copyInt, getInt, getString, setInt } from "$lib/utils/bytes";
+import { copyBytes, getInt, getString, setInt } from "$lib/utils/bytes";
 import { formatChecksum } from "$lib/utils/checksum";
 import { clone } from "$lib/utils/format";
 import { getItem, updateResources } from "$lib/utils/parser";
@@ -20,9 +20,9 @@ import type {
 } from "$lib/types";
 
 import {
-  japanInitShiftAdaptater,
-  japanParseContainerAdaptater,
-  japanParseItemAdaptater,
+  japanInitShiftAdapter,
+  japanParseContainerAdapter,
+  japanParseItemAdapter,
   japanShift,
 } from "./utils/japan";
 import { moveList, pokemonList } from "./utils/resource";
@@ -57,7 +57,7 @@ export function overrideGetRegions(dataView: DataView): string[] {
 }
 
 export function initShifts(shifts: number[]): number[] {
-  return japanInitShiftAdaptater(shifts);
+  return japanInitShiftAdapter(shifts);
 }
 
 export function overrideParseItem(item: Item): Item {
@@ -88,7 +88,7 @@ export function overrideParseItem(item: Item): Item {
     return itemInt;
   }
 
-  return japanParseItemAdaptater(item);
+  return japanParseItemAdapter(item);
 }
 
 export function overrideParseContainerItemsShifts(
@@ -106,7 +106,7 @@ export function overrideParseContainerItemsShifts(
     }
   }
 
-  return japanParseContainerAdaptater(item, shifts, index);
+  return japanParseContainerAdapter(item, shifts, index);
 }
 
 export function overrideItem(item: Item): Item {
@@ -551,7 +551,7 @@ function initPokemon(type: string, offset: number, index: number): void {
   const noIdOffsetSrc = nameItem.offset + 0x6d - japanShift(0xa);
 
   setInt(pokemonOffset, "uint8", 0x50); // Pokémon Name
-  copyInt(trainerOffsetSrc, trainerDstOffset, nameItem.length); // Trainer Name
+  copyBytes(trainerOffsetSrc, trainerDstOffset, nameItem.length); // Trainer Name
 
   setInt(offset + 0x1, "uint16", 0x1, { bigEndian: true }); // HP
   setInt(offset + 0x3, "uint8", 0x0); // Level Preview
@@ -561,7 +561,7 @@ function initPokemon(type: string, offset: number, index: number): void {
   setInt(offset + 0x9, "uint8", 0x0); // Move 2
   setInt(offset + 0xa, "uint8", 0x0); // Move 3
   setInt(offset + 0xb, "uint8", 0x0); // Move 4
-  copyInt(noIdOffsetSrc, offset + 0xc, 0x2); // No ID
+  copyBytes(noIdOffsetSrc, offset + 0xc, 0x2); // No ID
   setInt(offset + 0xe, "uint24", 0x0, { bigEndian: true }); // Experience
   setInt(offset + 0x11, "uint16", 0x0, { bigEndian: true }); // HP EV
   setInt(offset + 0x13, "uint16", 0x0, { bigEndian: true }); // Attack EV
@@ -627,7 +627,7 @@ export function onPokemonChange(tabIndex: number, itemId: string): void {
     `pokemonPreview-${type}-${tabIndex}`,
   ) as ItemInt;
 
-  copyInt(pokemonItemSrc.offset, pokemonItemDst.offset);
+  copyBytes(pokemonItemSrc.offset, pokemonItemDst.offset);
 }
 
 export function updatePokemonNames(type: string): void {

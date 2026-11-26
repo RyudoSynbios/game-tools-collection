@@ -3,6 +3,7 @@ import { paginate } from "$lib/utils/format";
 
 import type { GameJson, ItemSection } from "$lib/types";
 
+import { COMPENDIUM_COUNT } from "./utils/constants";
 import { characterFragment } from "./utils/fragment";
 import {
   bossList,
@@ -137,6 +138,14 @@ const template: GameJson = {
                               hidden: true,
                             },
                             {
+                              id: "difficulty",
+                              name: "Difficulty",
+                              offset: 0x99e,
+                              type: "variable",
+                              dataType: "uint8",
+                              resource: "difficulties",
+                            },
+                            {
                               name: "Playtime",
                               type: "group",
                               mode: "time",
@@ -193,14 +202,6 @@ const template: GameJson = {
                                 },
                               ],
                             },
-                            {
-                              id: "difficulty",
-                              name: "Difficulty",
-                              offset: 0x99e,
-                              type: "variable",
-                              dataType: "uint8",
-                              resource: "difficulties",
-                            },
                           ],
                         },
                         {
@@ -222,6 +223,14 @@ const template: GameJson = {
                               type: "variable",
                               dataType: "uint16",
                               hidden: true,
+                            },
+                            {
+                              id: "ending",
+                              name: "Cycle Ending",
+                              offset: 0x852,
+                              type: "variable",
+                              dataType: "uint8",
+                              resource: "endings",
                             },
                             {
                               name: "Cycle Playtime",
@@ -276,14 +285,6 @@ const template: GameJson = {
                                   max: 59,
                                 },
                               ],
-                            },
-                            {
-                              id: "ending",
-                              name: "Cycle Ending",
-                              offset: 0x852,
-                              type: "variable",
-                              dataType: "uint8",
-                              resource: "endings",
                             },
                           ],
                         },
@@ -834,7 +835,7 @@ const template: GameJson = {
                           length: 0xb0,
                           type: "container",
                           instanceType: "tabs",
-                          instances: 184,
+                          instances: COMPENDIUM_COUNT[1],
                           resource: "compendiumNames",
                           vertical: true,
                           items: [characterFragment("compendium", 0x11e90)],

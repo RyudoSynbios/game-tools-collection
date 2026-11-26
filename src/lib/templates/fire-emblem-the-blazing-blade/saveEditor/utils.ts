@@ -20,8 +20,8 @@ import type {
 } from "$lib/types";
 
 import {
-  japanParseContainerAdaptater,
-  japanParseItemAdaptater,
+  japanParseContainerAdapter,
+  japanParseItemAdapter,
 } from "./utils/japan";
 import {
   chapterList,
@@ -70,7 +70,7 @@ export function overrideParseItem(item: Item): Item | ItemTab {
     return itemBitflags;
   }
 
-  return japanParseItemAdaptater(item);
+  return japanParseItemAdapter(item);
 }
 
 export function overrideParseContainerItemsShifts(
@@ -86,7 +86,7 @@ export function overrideParseContainerItemsShifts(
     }
   }
 
-  return japanParseContainerAdaptater(item, shifts, index);
+  return japanParseContainerAdapter(item, shifts, index);
 }
 
 export function overrideItem(item: Item): Item {

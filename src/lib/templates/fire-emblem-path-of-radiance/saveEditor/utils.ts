@@ -1,7 +1,7 @@
 import { get } from "svelte/store";
 
 import { dataView, dataViewAlt, gameMetas, gameRegion } from "$lib/stores";
-import { copyInt, getInt, setInt, stringToArray } from "$lib/utils/bytes";
+import { copyBytes, getInt, setInt, stringToArray } from "$lib/utils/bytes";
 import { formatChecksum, generateCrcCcitt } from "$lib/utils/checksum";
 import { getTime, setTime } from "$lib/utils/common/gamecube";
 import { getPartialValue, makeOperations } from "$lib/utils/format";
@@ -309,7 +309,7 @@ export function overrideSetInt(item: Item, value: string): boolean {
     const previous = getInt(itemInt.offset, "uint8");
 
     if (previous === 0x0 && chapter !== 0x0) {
-      copyInt(itemInt.offset - 0x4, itemInt.offset + 0x4, 0x4);
+      copyBytes(itemInt.offset - 0x4, itemInt.offset + 0x4, 0x4);
     } else if (previous !== 0x0 && chapter === 0x0) {
       setInt(itemInt.offset, "uint32", 0x0);
       setInt(itemInt.offset + 0x4, "uint32", 0x0);
@@ -346,13 +346,13 @@ export function afterSetInt(item: Item): void {
   if ("id" in item && item.id === "chapter") {
     const itemInt = item as ItemInt;
 
-    copyInt(itemInt.offset, itemInt.offset - 0x68);
+    copyBytes(itemInt.offset, itemInt.offset - 0x68);
 
     setInt(itemInt.offset - 0x67, "uint8", 0x4);
   } else if ("id" in item && item.id === "savePreview-playtime") {
     const itemInt = item as ItemInt;
 
-    copyInt(itemInt.offset, itemInt.offset - 0xbc, 0x8);
+    copyBytes(itemInt.offset, itemInt.offset - 0xbc, 0x8);
   } else if ("id" in item && item.id?.match(/-character/)) {
     const itemInt = item as ItemInt;
 

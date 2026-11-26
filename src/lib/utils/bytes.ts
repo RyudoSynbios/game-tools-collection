@@ -196,7 +196,7 @@ export function removePadding(
   return new DataView(uint8Array.buffer);
 }
 
-export function copyInt(
+export function copyBytes(
   offsetSrc: number,
   offsetDst: number,
   length = 0x1,

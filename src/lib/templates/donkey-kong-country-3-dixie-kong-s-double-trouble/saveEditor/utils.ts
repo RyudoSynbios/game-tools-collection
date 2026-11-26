@@ -2,7 +2,7 @@ import { get } from "svelte/store";
 
 import { gameRegion } from "$lib/stores";
 import {
-  copyInt,
+  copyBytes,
   extractBit,
   getInt,
   setInt,
@@ -236,7 +236,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
   } else if ("id" in item && item.id === "cogs") {
     const itemInt = item as ItemInt;
 
-    copyInt(itemInt.offset, itemInt.offset + 0x22);
+    copyBytes(itemInt.offset, itemInt.offset + 0x22);
   } else if ("id" in item && item.id?.match(/item-/)) {
     const itemInt = item as ItemInt;
 

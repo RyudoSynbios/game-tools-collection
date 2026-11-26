@@ -392,6 +392,7 @@ export function pokemonStatsFragment(
             instanceType: "section",
             instances: 4,
             flex: true,
+            noMargin: true,
             items: [
               {
                 id: "move-pokemonUnset-2-%index%",

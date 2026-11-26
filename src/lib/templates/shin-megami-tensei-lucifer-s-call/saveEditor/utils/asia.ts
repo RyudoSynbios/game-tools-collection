@@ -1,8 +1,9 @@
 import type { Item, ItemContainer, ItemString } from "$lib/types";
 
 import { isManiax } from "../utils";
+import { COMPENDIUM_COUNT } from "./constants";
 
-export function asiaParseItemAdaptater(item: Item): Item {
+export function asiaParseItemAdapter(item: Item): Item {
   if (item.type === "bitflags") {
     item.flags.forEach((flag) => {
       flag.offset = getShift(flag.offset);
@@ -26,7 +27,7 @@ export function asiaParseItemAdaptater(item: Item): Item {
   } else if ("id" in item && item.id?.match(/compendium-/) && !isManiax()) {
     const itemContainer = item as ItemContainer;
 
-    itemContainer.instances = 168;
+    itemContainer.instances = COMPENDIUM_COUNT[0];
 
     return itemContainer;
   }

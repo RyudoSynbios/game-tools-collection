@@ -19,7 +19,7 @@ export function japanShift(shift: number): number {
   return $gameRegion === 1 ? shift : 0x0;
 }
 
-export function japanParseItemAdaptater(item: Item): Item {
+export function japanParseItemAdapter(item: Item): Item {
   if (item.type === "bitflags") {
     item.flags.forEach((flag) => {
       flag.offset = getShift(flag.offset);
@@ -140,7 +140,7 @@ export function japanParseItemAdaptater(item: Item): Item {
   return item;
 }
 
-export function japanParseContainerAdaptater(
+export function japanParseContainerAdapter(
   item: ItemContainer,
   shifts: number[],
   index: number,

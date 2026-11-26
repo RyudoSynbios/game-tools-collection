@@ -3,7 +3,7 @@ import { get } from "svelte/store";
 import { gameRegion } from "$lib/stores";
 import {
   bitToOffset,
-  copyInt,
+  copyBytes,
   getInt,
   getString,
   setInt,
@@ -26,11 +26,12 @@ import type {
   ItemInt,
   ItemSection,
   ItemString,
+  ItemTab,
   ItemTabs,
   Resource,
 } from "$lib/types";
 
-import { asiaParseItemAdaptater } from "./utils/asia";
+import { asiaParseItemAdapter } from "./utils/asia";
 import { COMPENDIUM_COUNT, ENDING_BITS } from "./utils/constants";
 import {
   demonList,
@@ -99,7 +100,7 @@ export function overrideParseItem(item: Item): Item {
   }
 
   if ($gameRegion >= 2) {
-    return asiaParseItemAdaptater(item);
+    return asiaParseItemAdapter(item);
   }
 
   return item;
@@ -162,9 +163,9 @@ export function overrideItem(item: Item): Item {
   } else if ("id" in item && item.id?.match(/demonStats/)) {
     const itemInt = item as ItemInt;
 
-    const section1Item = getClosestItem("statusSection", item) as ItemSection;
-    const section2Item = section1Item.items[0] as ItemSection;
-    const demonItem = section2Item.items[0] as ItemInt;
+    const tabItem = getClosestItem("statusTab", item) as ItemTab;
+    const sectionItem = tabItem.items[0] as ItemSection;
+    const demonItem = sectionItem.items[0] as ItemInt;
 
     const demonIndex = getInt(demonItem.offset, "uint16");
 
@@ -383,8 +384,8 @@ export function afterSetInt(item: Item): void {
 
     setInt(lengthItem.offset, "uint8", name.length);
 
-    copyInt(lengthItem.offset, lengthSPItem.offset);
-    copyInt(itemString.offset, nameSPItem.offset, itemString.length);
+    copyBytes(lengthItem.offset, lengthSPItem.offset);
+    copyBytes(itemString.offset, nameSPItem.offset, itemString.length);
 
     updateCharacterNames(slotIndex);
   } else if ("id" in item && item.id === "playtime") {
@@ -393,7 +394,7 @@ export function afterSetInt(item: Item): void {
     const spItem = getClosestItem(/savePreviewSection/, item) as ItemSection;
     const playtimeSpItem = spItem.items[3] as ItemInt;
 
-    copyInt(itemInt.offset, playtimeSpItem.offset, 0x4);
+    copyBytes(itemInt.offset, playtimeSpItem.offset, 0x4);
   } else if ("id" in item && item.id === "difficulty") {
     const itemInt = item as ItemInt;
 
@@ -687,7 +688,7 @@ function updateDemonData(type: string, slotIndex: number, index: number): void {
   if (type === "compendium" && demonIndex === 0x0 && index + 1 < slots) {
     const length = (table.count - index - 1) * table.length;
 
-    copyInt(offset + table.length, offset, length);
+    copyBytes(offset + table.length, offset, length);
 
     // Clear last slot data
 

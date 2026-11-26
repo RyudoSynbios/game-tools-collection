@@ -1,7 +1,7 @@
 import { get } from "svelte/store";
 
 import { gameRegion } from "$lib/stores";
-import { copyInt, getInt, setInt } from "$lib/utils/bytes";
+import { copyBytes, getInt, setInt } from "$lib/utils/bytes";
 import { formatChecksum } from "$lib/utils/checksum";
 import {
   customGetRegions,
@@ -383,8 +383,8 @@ function moveCarData(indexSrc: number, indexDst: number): void {
   const priceffsetSrc = garageOffset + 0x4 + indexSrc * 0x4;
   const priceffsetDst = garageOffset + 0x4 + indexDst * 0x4;
 
-  copyInt(carOffsetSrc, carOffsetDst, 0x60); // Car Data
-  copyInt(priceffsetSrc, priceffsetDst, 0x4); // Price
+  copyBytes(carOffsetSrc, carOffsetDst, 0x60); // Car Data
+  copyBytes(priceffsetSrc, priceffsetDst, 0x4); // Price
 }
 
 export function onCarChange(index: number): void {

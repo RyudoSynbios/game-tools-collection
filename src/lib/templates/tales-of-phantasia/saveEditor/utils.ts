@@ -1,4 +1,4 @@
-import { copyInt, dataTypeToLength, getInt, setInt } from "$lib/utils/bytes";
+import { copyBytes, dataTypeToLength, getInt, setInt } from "$lib/utils/bytes";
 import { formatChecksum } from "$lib/utils/checksum";
 import {
   customGetRegions,
@@ -194,7 +194,7 @@ export function afterSetInt(item: Item): void {
 
     const length = dataTypeToLength(itemInt.dataType);
 
-    copyInt(itemInt.offset, itemInt.offset - shift, length);
+    copyBytes(itemInt.offset, itemInt.offset - shift, length);
   } else if ("id" in item && item.id?.match(/encounters-/)) {
     const itemInt = item as ItemInt;
 
@@ -207,7 +207,7 @@ export function afterSetInt(item: Item): void {
     const spSectionItem = getClosestItem("spcSection", item) as ItemSection;
     const spNameItem = spSectionItem.items[1] as ItemString;
 
-    copyInt(itemString.offset, spNameItem.offset, itemString.length);
+    copyBytes(itemString.offset, spNameItem.offset, itemString.length);
   } else if ("id" in item && item.id === "level") {
     const itemInt = item as ItemInt;
 
@@ -290,7 +290,7 @@ export function afterSetInt(item: Item): void {
     const spSectionItem = getClosestItem("spcSection", item) as ItemSection;
     const spHpItem = spSectionItem.items[index] as ItemInt;
 
-    copyInt(itemInt.offset, spHpItem.offset, 0x2);
+    copyBytes(itemInt.offset, spHpItem.offset, 0x2);
   } else if ("id" in item && item.id?.match(/maxHtp-/)) {
     const itemInt = item as ItemInt;
 
@@ -299,8 +299,8 @@ export function afterSetInt(item: Item): void {
     const spSectionItem = getClosestItem("spcSection", item) as ItemSection;
     const spHpItem = spSectionItem.items[index] as ItemInt;
 
-    copyInt(itemInt.offset + 0x2, spHpItem.offset, 0x2);
-    copyInt(itemInt.offset, spHpItem.offset - 0x2, 0x2);
+    copyBytes(itemInt.offset + 0x2, spHpItem.offset, 0x2);
+    copyBytes(itemInt.offset, spHpItem.offset - 0x2, 0x2);
   }
 }
 

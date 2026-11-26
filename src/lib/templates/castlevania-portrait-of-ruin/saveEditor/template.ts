@@ -53,7 +53,7 @@ const template: GameJson = {
       items: [
         {
           id: "checksum-0",
-          name: "Checksum System",
+          name: "Checksum System 1",
           offset: 0xe000,
           type: "checksum",
           dataType: "uint32",
@@ -65,7 +65,7 @@ const template: GameJson = {
         },
         {
           id: "checksum-1",
-          name: "Checksum System",
+          name: "Checksum System 2",
           offset: 0xe004,
           type: "checksum",
           dataType: "uint32",
@@ -77,7 +77,7 @@ const template: GameJson = {
         },
         {
           id: "checksum-2",
-          name: "Checksum System",
+          name: "Checksum System 3",
           offset: 0xe008,
           type: "checksum",
           dataType: "uint32",
@@ -89,7 +89,7 @@ const template: GameJson = {
         },
         {
           id: "checksum-3",
-          name: "Checksum System",
+          name: "Checksum System 4",
           offset: 0xe00c,
           type: "checksum",
           dataType: "uint32",
@@ -101,7 +101,7 @@ const template: GameJson = {
         },
         {
           id: "checksum-4",
-          name: "Checksum System",
+          name: "Checksum System 5",
           offset: 0xe010,
           type: "checksum",
           dataType: "uint32",
@@ -158,7 +158,7 @@ const template: GameJson = {
           items: [
             {
               id: "checksum-0",
-              name: "Checksum",
+              name: "Checksum 1",
               offset: 0xe020,
               type: "checksum",
               dataType: "uint32",
@@ -174,7 +174,7 @@ const template: GameJson = {
             },
             {
               id: "checksum-1",
-              name: "Checksum",
+              name: "Checksum 2",
               offset: 0xe024,
               type: "checksum",
               dataType: "uint32",
@@ -190,7 +190,7 @@ const template: GameJson = {
             },
             {
               id: "checksum-2",
-              name: "Checksum",
+              name: "Checksum 3",
               offset: 0xe028,
               type: "checksum",
               dataType: "uint32",
@@ -206,7 +206,7 @@ const template: GameJson = {
             },
             {
               id: "checksum-3",
-              name: "Checksum",
+              name: "Checksum 4",
               offset: 0xe02c,
               type: "checksum",
               dataType: "uint32",
@@ -222,7 +222,7 @@ const template: GameJson = {
             },
             {
               id: "checksum-4",
-              name: "Checksum",
+              name: "Checksum 5",
               offset: 0xe030,
               type: "checksum",
               dataType: "uint32",

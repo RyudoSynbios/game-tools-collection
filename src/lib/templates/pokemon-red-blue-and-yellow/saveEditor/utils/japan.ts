@@ -18,7 +18,7 @@ export function japanShift(shift: number): number {
   return $gameRegion === 1 ? shift : 0x0;
 }
 
-export function japanInitShiftAdaptater(shifts: number[]): number[] {
+export function japanInitShiftAdapter(shifts: number[]): number[] {
   const $gameRegion = get(gameRegion);
 
   if ($gameRegion !== 1) {
@@ -28,7 +28,7 @@ export function japanInitShiftAdaptater(shifts: number[]): number[] {
   return [...shifts, -0xa];
 }
 
-export function japanParseItemAdaptater(item: Item): Item {
+export function japanParseItemAdapter(item: Item): Item {
   const $gameRegion = get(gameRegion);
 
   if ($gameRegion !== 1) {
@@ -170,7 +170,7 @@ export function japanParseItemAdaptater(item: Item): Item {
   return item;
 }
 
-export function japanParseContainerAdaptater(
+export function japanParseContainerAdapter(
   item: ItemContainer,
   shifts: number[],
   index: number,

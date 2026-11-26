@@ -1,7 +1,7 @@
 import { get } from "svelte/store";
 
 import { gameRegion } from "$lib/stores";
-import { copyInt, getInt, setInt } from "$lib/utils/bytes";
+import { copyBytes, getInt, setInt } from "$lib/utils/bytes";
 import { formatChecksum } from "$lib/utils/checksum";
 import { getClosestItem, getShift } from "$lib/utils/parser";
 
@@ -132,13 +132,13 @@ export function afterSetInt(item: Item): void {
 
     const spItem = getClosestItem(/previewName-/, item) as ItemString;
 
-    copyInt(itemString.offset, spItem.offset, 0x4);
+    copyBytes(itemString.offset, spItem.offset, 0x4);
   } else if ("id" in item && item.id === "day") {
     const itemInt = item as ItemInt;
 
     const spItem = getClosestItem(/previewDay-/, item) as ItemString;
 
-    copyInt(itemInt.offset, spItem.offset, 0x2);
+    copyBytes(itemInt.offset, spItem.offset, 0x2);
   } else if ("id" in item && item.id === "location") {
     const itemInt = item as ItemInt;
 

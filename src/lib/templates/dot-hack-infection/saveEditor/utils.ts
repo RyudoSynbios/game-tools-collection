@@ -1,7 +1,7 @@
 import { get } from "svelte/store";
 
 import { gameRegion } from "$lib/stores";
-import { copyInt, getInt, setInt } from "$lib/utils/bytes";
+import { copyBytes, getInt, setInt } from "$lib/utils/bytes";
 import { formatChecksum } from "$lib/utils/checksum";
 import {
   customGetRegions,
@@ -214,7 +214,7 @@ export function afterSetInt(item: Item): void {
 
     const nameItem = getItem(`system-${slotIndex}-name`) as ItemString;
 
-    copyInt(itemString.offset, nameItem.offset, itemString.length);
+    copyBytes(itemString.offset, nameItem.offset, itemString.length);
   } else if ("id" in item && item.id?.match(/savePreview-/)) {
     const itemInt = item as ItemInt;
 
@@ -228,7 +228,7 @@ export function afterSetInt(item: Item): void {
 
       setInt(intItem.offset, "uint32", Math.min(playtime, 215999940));
     } else if (type === "level" && characterIndex === 0) {
-      copyInt(itemInt.offset, intItem.offset);
+      copyBytes(itemInt.offset, intItem.offset);
     }
   }
 }

@@ -1,6 +1,6 @@
 import type { Item, ItemChecksum, ItemContainer } from "$lib/types";
 
-export function japanParseItemAdaptater(item: Item): Item {
+export function japanParseItemAdapter(item: Item): Item {
   if (item.type === "bitflags") {
     item.flags.forEach((flag) => {
       flag.offset = getShift(flag.offset);
