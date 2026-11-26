@@ -460,7 +460,10 @@ export default class MemoryCard {
 
               offset += header.byteLength;
 
-              if (entry.type === "file") {
+              if (
+                entry.type === "file" &&
+                !this._saves.find((save) => save.file.path === entry.path)
+              ) {
                 const dataView = this.getFile(entry.path)!.dataView;
                 const binary = new Uint8Array(dataView.buffer);
 

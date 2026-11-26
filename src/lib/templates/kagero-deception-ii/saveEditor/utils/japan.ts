@@ -1,32 +1,9 @@
+import { applyShift } from "$lib/utils/parser";
+
 import type { Item, ItemString } from "$lib/types";
 
-export function japanParseItemAdaptater(item: Item): Item {
-  if (item.type === "checksum") {
-    return item;
-  }
-
-  if (item.type === "bitflags") {
-    item.flags.forEach((flag) => {
-      flag.offset = getShift(flag.offset);
-    });
-  } else if ("offset" in item) {
-    item.offset = getShift(item.offset);
-  }
-
-  if ("id" in item && item.id?.match(/name/)) {
-    const itemString = item as ItemString;
-
-    itemString.length = 0x8;
-    itemString.fallback = 0x0;
-
-    return itemString;
-  }
-
-  return item;
-}
-
 const shifts = [
-  { offset: 0xd, shift: -0x3 },
+  { offset: 0x00d, shift: -0x3 },
   { offset: 0x631, shift: -0x38 },
   { offset: 0x6fe, shift: -0x4 },
   { offset: 0x80d, shift: -0xc },
@@ -40,14 +17,27 @@ const shifts = [
   { offset: 0xb6d, shift: -0x18 },
 ];
 
-function getShift(baseOffset: number): number {
-  let offset = baseOffset;
+export function japanParseItemAdapter(item: Item): Item {
+  if (item.type === "checksum") {
+    return item;
+  }
 
-  shifts.forEach((step) => {
-    if (baseOffset >= step.offset) {
-      offset += step.shift;
-    }
-  });
+  if (item.type === "bitflags") {
+    item.flags.forEach((flag) => {
+      flag.offset = applyShift(flag.offset, shifts);
+    });
+  } else if ("offset" in item) {
+    item.offset = applyShift(item.offset, shifts);
+  }
 
-  return offset;
+  if ("id" in item && item.id?.match(/name/)) {
+    const itemString = item as ItemString;
+
+    itemString.length = 0x8;
+    itemString.fallback = 0x0;
+
+    return itemString;
+  }
+
+  return item;
 }

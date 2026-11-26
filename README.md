@@ -108,6 +108,7 @@ Link to the website: [https://game-tools-collection.com](https://game-tools-coll
 | Octopath Traveler II                                | SWITCH / STEAM | Save                    | WORLD                                         |
 | Paper Mario                                         | N64            | Save                    | EUR / USA / JAP                               |
 | Paper Mario: The Thousand-Year Door                 | GC             | Save                    | EUR / USA / JAP                               |
+| Pokémon Colosseum                                   | GC             | Save                    | EUR / USA / JAP                               |
 | Pokémon Red, Blue and Yellow                        | GB             | Save                    | EUR / USA / JAP / FRA / GER / ITA / SPA       |
 | Pokémon Gold, Silver and Crystal                    | GBC            | Save                    | EUR / USA / JAP / FRA / GER / ITA / SPA / AUS |
 | Pokémon Snap                                        | N64            | Save                    | EUR / USA / JAP / FRA / GER / ITA / SPA / AUS |
@@ -119,6 +120,7 @@ Link to the website: [https://game-tools-collection.com](https://game-tools-coll
 | Rogue Legacy                                        | STEAM          | Save                    | WORLD                                         |
 | Secret of Mana                                      | SNES           | Save                    | USA / JAP / FRA / GER / UK / AUS              |
 | Shin Megami Tensei: Lucifer's Call                  | PS2            | Save                    | EUR / USA / JAP / KOR                         |
+| Shin Megami Tensei: Persona 3                       | PS2            | Save                    | EUR / USA / JAP / KOR                         |
 | Shining Force                                       | MD             | Save                    | EUR / USA / JAP                               |
 | Shining Force 3                                     | SATURN         | Save / Rom              | EUR / USA / JAP                               |
 | Shining the Holy Ark                                | SATURN         | Save / Rom              | EUR / USA / JAP                               |

@@ -1,4 +1,5 @@
 import { bitToOffset } from "$lib/utils/bytes";
+import { applyShift } from "$lib/utils/parser";
 
 import type {
   Item,
@@ -11,14 +12,31 @@ import type {
 
 import { materials, synthesisRecipes, treasures } from "./resource";
 
-export function finalMixParseItemAdaptater(item: Item): Item {
+const shifts = [
+  { offset: 0x0e50, shift: 0xe40 },
+  { offset: 0x1660, shift: 0x50 },
+  { offset: 0x22c4, shift: 0x1a0 },
+  { offset: 0x242c, shift: 0xc8 },
+  { offset: 0x2c7a, shift: -0x104 },
+  { offset: 0x3724, shift: 0x2d8 },
+  { offset: 0x3740, shift: 0x4 },
+  { offset: 0x3748, shift: 0x4 },
+  { offset: 0x3750, shift: 0x4 },
+  { offset: 0x394c, shift: 0x70 },
+  { offset: 0x3b80, shift: 0x838 },
+  { offset: 0x9040, shift: 0x2a60 },
+  { offset: 0xacc0, shift: 0xe40 },
+  { offset: 0xb380, shift: 0x6c0 },
+];
+
+export function finalMixParseItemAdapter(item: Item): Item {
   if (!("id" in item) || !item.id?.match(/finalMixNoShift/)) {
     if (item.type === "bitflags") {
       item.flags.forEach((flag) => {
-        flag.offset = getShift(flag.offset);
+        flag.offset = applyShift(flag.offset, shifts);
       });
     } else if ("offset" in item) {
-      item.offset = getShift(item.offset);
+      item.offset = applyShift(item.offset, shifts);
     }
   }
 
@@ -163,33 +181,4 @@ export function finalMixParseItemAdaptater(item: Item): Item {
   }
 
   return item;
-}
-
-const shifts = [
-  { offset: 0xe50, shift: 0xe40 },
-  { offset: 0x1660, shift: 0x50 },
-  { offset: 0x22c4, shift: 0x1a0 },
-  { offset: 0x242c, shift: 0xc8 },
-  { offset: 0x2c7a, shift: -0x104 },
-  { offset: 0x3724, shift: 0x2d8 },
-  { offset: 0x3740, shift: 0x4 },
-  { offset: 0x3748, shift: 0x4 },
-  { offset: 0x3750, shift: 0x4 },
-  { offset: 0x394c, shift: 0x70 },
-  { offset: 0x3b80, shift: 0x838 },
-  { offset: 0x9040, shift: 0x2a60 },
-  { offset: 0xacc0, shift: 0xe40 },
-  { offset: 0xb380, shift: 0x6c0 },
-];
-
-function getShift(baseOffset: number): number {
-  let offset = baseOffset;
-
-  shifts.forEach((step) => {
-    if (baseOffset >= step.offset) {
-      offset += step.shift;
-    }
-  });
-
-  return offset;
 }

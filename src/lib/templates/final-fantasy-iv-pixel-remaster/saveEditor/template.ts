@@ -63,6 +63,7 @@ const template: GameJson = {
                                   },
                                 },
                               ],
+                              min: 0,
                               max: 99,
                             },
                             {
@@ -79,6 +80,7 @@ const template: GameJson = {
                                 },
                               ],
                               leadingZeros: 1,
+                              min: 0,
                               max: 59,
                               test: true,
                             },
@@ -96,6 +98,7 @@ const template: GameJson = {
                                 },
                               ],
                               leadingZeros: 1,
+                              min: 0,
                               max: 59,
                               test: true,
                             },

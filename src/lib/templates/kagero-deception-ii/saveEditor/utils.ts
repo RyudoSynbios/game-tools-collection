@@ -13,7 +13,7 @@ import { getClosestItem } from "$lib/utils/parser";
 
 import type { Item, ItemContainer, ItemInt, ItemString } from "$lib/types";
 
-import { japanParseItemAdaptater } from "./utils/japan";
+import { japanParseItemAdapter } from "./utils/japan";
 import { chapterList } from "./utils/resource";
 
 export function beforeInitDataView(dataView: DataView): DataView {
@@ -36,7 +36,7 @@ export function overrideParseItem(item: Item): Item {
   const $gameRegion = get(gameRegion);
 
   if ($gameRegion === 2) {
-    return japanParseItemAdaptater(item);
+    return japanParseItemAdapter(item);
   }
 
   return item;

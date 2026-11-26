@@ -53,6 +53,7 @@ const template: GameJson = {
                         { "*": 3600 },
                         { convert: { from: "seconds", to: "hours" } },
                       ],
+                      min: 0,
                       max: 999,
                     },
                     {
@@ -64,6 +65,7 @@ const template: GameJson = {
                         { convert: { from: "seconds", to: "minutes" } },
                       ],
                       leadingZeros: 1,
+                      min: 0,
                       max: 59,
                     },
                     {
@@ -75,6 +77,7 @@ const template: GameJson = {
                         { convert: { from: "seconds", to: "seconds" } },
                       ],
                       leadingZeros: 1,
+                      min: 0,
                       max: 59,
                     },
                   ],

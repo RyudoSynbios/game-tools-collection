@@ -20,9 +20,9 @@ import type {
 } from "$lib/types";
 
 import {
-  japanInitShiftAdaptater,
-  japanParseContainerAdaptater,
-  japanParseItemAdaptater,
+  japanInitShiftAdapter,
+  japanParseContainerAdapter,
+  japanParseItemAdapter,
   japanShift,
 } from "./utils/japan";
 import { moveList, pokemonList } from "./utils/resource";
@@ -57,7 +57,7 @@ export function overrideGetRegions(dataView: DataView): string[] {
 }
 
 export function initShifts(shifts: number[]): number[] {
-  return japanInitShiftAdaptater(shifts);
+  return japanInitShiftAdapter(shifts);
 }
 
 export function overrideParseItem(item: Item): Item {
@@ -88,7 +88,7 @@ export function overrideParseItem(item: Item): Item {
     return itemInt;
   }
 
-  return japanParseItemAdaptater(item);
+  return japanParseItemAdapter(item);
 }
 
 export function overrideParseContainerItemsShifts(
@@ -106,7 +106,7 @@ export function overrideParseContainerItemsShifts(
     }
   }
 
-  return japanParseContainerAdaptater(item, shifts, index);
+  return japanParseContainerAdapter(item, shifts, index);
 }
 
 export function overrideItem(item: Item): Item {

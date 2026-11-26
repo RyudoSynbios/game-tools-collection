@@ -30,7 +30,7 @@ import type {
   Resource,
 } from "$lib/types";
 
-import { asiaParseItemAdaptater } from "./utils/asia";
+import { asiaParseItemAdapter } from "./utils/asia";
 import { COMPENDIUM_COUNT, ENDING_BITS } from "./utils/constants";
 import {
   demonList,
@@ -99,7 +99,7 @@ export function overrideParseItem(item: Item): Item {
   }
 
   if ($gameRegion >= 2) {
-    return asiaParseItemAdaptater(item);
+    return asiaParseItemAdapter(item);
   }
 
   return item;

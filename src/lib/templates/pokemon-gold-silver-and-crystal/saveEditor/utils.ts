@@ -14,16 +14,15 @@ import type {
   ItemChecksum,
   ItemContainer,
   ItemInt,
-  ItemSection,
   ItemString,
   ItemTabs,
   Resource,
 } from "$lib/types";
 
-import { crystalParseItemAdaptater } from "./utils/crystal";
+import { crystalParseItemAdapter } from "./utils/crystal";
 import {
-  japanParseContainerAdaptater,
-  japanParseItemAdaptater,
+  japanParseContainerAdapter,
+  japanParseItemAdapter,
   japanShift,
 } from "./utils/japan";
 import { moveList, pokemonList } from "./utils/resource";
@@ -40,10 +39,8 @@ export let isCrystal = false;
 export function overrideGetRegions(dataView: DataView): string[] {
   const $gameTemplate = get(gameTemplate);
 
-  const itemSection = $gameTemplate.items[0] as ItemSection;
-
   for (let i = 0x0; i < 0x4; i += 0x1) {
-    const itemChecksum = clone(itemSection.items[0]) as ItemChecksum;
+    const itemChecksum = clone($gameTemplate.items[0]) as ItemChecksum;
 
     itemChecksum.offset += checksumShifts[i].offset;
     itemChecksum.control.offsetEnd += checksumShifts[i].offsetEnd;
@@ -87,9 +84,9 @@ export function overrideParseItem(item: Item): Item {
   }
 
   if ($gameRegion === 1) {
-    return japanParseItemAdaptater(item);
+    return japanParseItemAdapter(item);
   } else if (isCrystal) {
-    return crystalParseItemAdaptater(item);
+    return crystalParseItemAdapter(item);
   }
 
   return item;
@@ -106,7 +103,7 @@ export function overrideParseContainerItemsShifts(
     return [true, [...shifts, 0x2000 + (index - 0x7) * item.length]];
   }
 
-  return japanParseContainerAdaptater(item, shifts, index);
+  return japanParseContainerAdapter(item, shifts, index);
 }
 
 export function overrideItem(item: Item): Item {

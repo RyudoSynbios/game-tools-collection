@@ -10,7 +10,7 @@ import type {
   ItemTab,
 } from "$lib/types";
 
-export function japanParseContainerAdaptater(
+export function japanParseContainerAdapter(
   item: ItemContainer,
   shifts: number[],
   index: number,
@@ -30,7 +30,7 @@ export function japanParseContainerAdaptater(
   return [false, undefined];
 }
 
-export function japanParseItemAdaptater(item: Item): Item {
+export function japanParseItemAdapter(item: Item): Item {
   const $gameRegion = get(gameRegion);
 
   if ($gameRegion !== 2) {
