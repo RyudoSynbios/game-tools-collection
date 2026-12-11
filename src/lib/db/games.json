@@ -1286,6 +1286,18 @@
     }
   },
   {
+    "id": "shin-megami-tensei-persona-3",
+    "name": "Shin Megami Tensei: Persona 3",
+    "platformIds": ["playstation-2"],
+    "tools": {
+      "saveEditor": {
+        "createdAt": "2026-12-11",
+        "compatibilities": ["Shin Megami Tensei: Persona 3 FES"],
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇰🇷"]
+      }
+    }
+  },
+  {
     "id": "shining-force",
     "name": "Shining Force",
     "platformIds": ["mega-drive"],
