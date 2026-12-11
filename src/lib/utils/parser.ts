@@ -89,6 +89,21 @@ export async function enrichGameJson(): Promise<void> {
   }
 }
 
+export function applyShift(
+  baseOffset: number,
+  shifts: { offset: number; shift: number }[],
+): number {
+  let offset = baseOffset;
+
+  shifts.forEach((step) => {
+    if (baseOffset >= step.offset) {
+      offset += step.shift;
+    }
+  });
+
+  return offset;
+}
+
 export function getShift(shifts: number[]): number {
   return shifts.reduce((total, shift) => total + shift, 0);
 }
