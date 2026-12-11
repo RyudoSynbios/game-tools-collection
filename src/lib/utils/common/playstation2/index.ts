@@ -166,8 +166,8 @@ export function customGetRegions(): string[] {
   return regions;
 }
 
-export function getRegionSaves(usePath = false): Save[] {
-  const validator = getRegionValidator(0x0);
+export function getRegionSaves(usePath = false, regionIndex?: number): Save[] {
+  const validator = getRegionValidator(0x0, regionIndex);
   const validatorStringified = numberArrayToString(validator);
 
   let saves: Save[] = [];
