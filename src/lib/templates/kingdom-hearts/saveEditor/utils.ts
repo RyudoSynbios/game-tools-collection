@@ -218,6 +218,7 @@ export function overrideParseContainerItemsShifts(
   index: number,
 ): [boolean, number[] | undefined] {
   const $gamePlatform = get(gamePlatform);
+  const $gameRegion = get(gameRegion);
 
   if (item.id === "slots") {
     if ($gamePlatform === 1) {
@@ -227,6 +228,8 @@ export function overrideParseContainerItemsShifts(
     }
 
     return getSlotShifts(index);
+  } else if (item.id === "gummiConfig" && $gameRegion === 7) {
+    return [true, [...shifts, 0x40]];
   }
 
   return [false, undefined];
