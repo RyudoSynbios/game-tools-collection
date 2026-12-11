@@ -165,7 +165,7 @@ Link to the website: [https://game-tools-collection.com](https://game-tools-coll
 
 ## How can i run this project?
 
-You first need [node v18.20.4 (LTS)](https://nodejs.org/en/download/prebuilt-installer/current).
+You first need [node v26.15.0 (LTS)](https://nodejs.org/en/download).
 
 Once installed clone this project, run a terminal, `cd` to the root of the project and do:
 
