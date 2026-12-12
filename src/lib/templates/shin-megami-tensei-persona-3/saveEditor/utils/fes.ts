@@ -1,6 +1,12 @@
 import { applyShift } from "$lib/utils/parser";
 
-import type { Item, ItemBitflags, ItemInt, ItemTabs } from "$lib/types";
+import type {
+  Item,
+  ItemBitflags,
+  ItemInt,
+  ItemSection,
+  ItemTabs,
+} from "$lib/types";
 
 const shifts = [{ offset: 0x639d, shift: 0xc }];
 
@@ -17,7 +23,7 @@ export function fesParseItemAdapter(item: Item): void {
     const itemTabs = item as ItemTabs;
 
     itemTabs.items[4].hidden = false;
-  } else if ("id" in item && item.id?.match(/itemQuantity|socialLink/)) {
+  } else if ("id" in item && item.id === "itemQuantity") {
     const itemInt = item as ItemInt;
 
     itemInt.hidden = false;
@@ -28,6 +34,10 @@ export function fesParseItemAdapter(item: Item): void {
       ...flag,
       hidden: false,
     }));
+  } else if ("id" in item && item.id === "socialLink") {
+    const itemSection = item as ItemSection;
+
+    itemSection.hidden = false;
   } else if ("id" in item && item.id === "dictionary") {
     const itemBitflags = item as ItemBitflags;
 

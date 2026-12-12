@@ -179,6 +179,19 @@ export function overrideGetInt(item: Item): [boolean, number | undefined] {
     const date = getDate(itemInt.offset);
 
     return [true, date[type]];
+  } else if ("id" in item && item.id === "sLinkStatus") {
+    const itemInt = item as ItemInt;
+
+    const isReverse = getInt(itemInt.offset, "bit", { bit: itemInt.bit });
+    const isBroken = getInt(itemInt.offset + 0x8, "bit", { bit: itemInt.bit });
+
+    if (isBroken) {
+      return [true, 0x2];
+    } else if (isReverse) {
+      return [true, 0x1];
+    }
+
+    return [true, 0x0];
   } else if ("id" in item && item.id === "compendiumRegistered") {
     const itemInt = item as ItemInt;
 
@@ -246,6 +259,27 @@ export function overrideSetInt(item: Item, value: string): boolean {
     );
 
     setInt(itemInt.offset, "uint16", days);
+
+    return true;
+  } else if ("id" in item && item.id === "sLinkStatus") {
+    const itemInt = item as ItemInt;
+
+    const status = parseInt(value);
+
+    switch (status) {
+      case 0x0:
+        setInt(itemInt.offset, "bit", 0x0, { bit: itemInt.bit }); // Reverse
+        setInt(itemInt.offset + 0x8, "bit", 0x0, { bit: itemInt.bit }); // Broken
+        break;
+      case 0x1:
+        setInt(itemInt.offset, "bit", 0x1, { bit: itemInt.bit }); // Reverse
+        setInt(itemInt.offset + 0x8, "bit", 0x0, { bit: itemInt.bit }); // Broken
+        break;
+      case 0x2:
+        setInt(itemInt.offset, "bit", 0x0, { bit: itemInt.bit }); // Reverse
+        setInt(itemInt.offset + 0x8, "bit", 0x1, { bit: itemInt.bit }); // Broken
+        break;
+    }
 
     return true;
   }

@@ -124,13 +124,11 @@ export function personaStatusFragment(
                   max: 9999999,
                 },
                 {
-                  id: `persona-${type}-%parent%-%index%`,
-                  name: "Persona",
-                  offset: personaOffset + 0x2,
+                  name: "Status",
+                  offset: characterOffset + 0x48,
                   type: "variable",
                   dataType: "uint16",
-                  resource: "personas",
-                  autocomplete: true,
+                  resource: "characterStatus",
                 },
               ],
             } as ItemSection,
@@ -139,7 +137,6 @@ export function personaStatusFragment(
       {
         type: "section",
         flex: true,
-        hidden: type === "party",
         items: [
           ...(characterOffset
             ? ([
@@ -148,14 +145,23 @@ export function personaStatusFragment(
                   offset: characterOffset + 0x8,
                   type: "variable",
                   dataType: "uint16",
-                  hidden: true,
+                  max: 999,
                 },
                 {
                   name: "SP",
                   offset: characterOffset + 0xa,
                   type: "variable",
                   dataType: "uint16",
-                  hidden: true,
+                  max: 999,
+                },
+                {
+                  id: `persona-${type}-%parent%-%index%`,
+                  name: "Persona",
+                  offset: personaOffset + 0x2,
+                  type: "variable",
+                  dataType: "uint16",
+                  resource: "personas",
+                  autocomplete: true,
                 },
               ] as ItemInt[])
             : []),
