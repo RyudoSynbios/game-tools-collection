@@ -16,6 +16,7 @@
   import { isVMUFile } from "$lib/utils/common/dreamcast/vmu";
   import { isGCMFile } from "$lib/utils/common/gamecube/gcm";
   import { isIso9660File } from "$lib/utils/common/iso9660";
+  import { isSrm } from "$lib/utils/common/nintendo64/srm";
   import { isMemoryCardFile as isPSMemoryCardFile } from "$lib/utils/common/playstation/memoryCard";
   import { isPSVFile as isPSPSVFile } from "$lib/utils/common/playstation/psv";
   import { isMemoryCardFile as isPS2MemoryCardFile } from "$lib/utils/common/playstation2/memoryCard";
@@ -29,6 +30,7 @@
   import GCM from "./gamecube/GCM.svelte";
   import GVAS from "./miscellaneous/GVAS.svelte";
   import Iso9660 from "./miscellaneous/Iso9660.svelte";
+  import SRM from "./nintendo64/SRM.svelte";
   import PSMemoryCard from "./playstation/MemoryCard.svelte";
   import PSPSV from "./playstation/PSV.svelte";
   import PS2MemoryCard from "./playstation2/MemoryCard.svelte";
@@ -55,6 +57,10 @@
       fileTypes: string[];
     };
   } = {
+    nintendo64: {
+      name: "Nintendo 64",
+      fileTypes: ["nintendo64_srm"],
+    },
     gamecube: {
       name: "GameCube",
       fileTypes: ["gamecube_gcm"],
@@ -96,6 +102,11 @@
       validator: (dataView: DataView) => boolean;
     };
   } = {
+    nintendo64_srm: {
+      name: "SRM",
+      fullName: "Nintendo 64 - SRM",
+      validator: isSrm,
+    },
     gamecube_gcm: {
       name: "GCM",
       fullName: "GameCube - GCM",
@@ -253,7 +264,9 @@
         </div>
       </div>
       <div class="gtc-explorer-content">
-        {#if fileType === "gamecube_gcm"}
+        {#if fileType === "nintendo64_srm"}
+          <SRM {fileName} {dataView} />
+        {:else if fileType === "gamecube_gcm"}
           <GCM {fileName} {dataView} />
         {:else if fileType === "saturn_backupRam"}
           <BackupRam {fileName} {dataView} />
