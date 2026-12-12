@@ -1032,7 +1032,7 @@ const template: GameJson = {
                               flags: page.map((persona) => ({
                                 offset: 0x2690 + persona.index * 0x34,
                                 bit: persona.index,
-                                label: persona.name,
+                                label: persona.name[0],
                               })),
                             }),
                           ),

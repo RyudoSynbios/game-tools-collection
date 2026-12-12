@@ -364,13 +364,19 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
 
     // prettier-ignore
     if (equipment) {
+      let value1 = equipment.value1?.[0] || 0x0;
+
+      if (equipment.value1?.[1] && isFesSave()) {
+        value1 = equipment.value1?.[1]
+      }
+
       setInt(itemInt.offset + 0x4, "uint16", equipment.subtype || 0x0);
       setInt(itemInt.offset + 0x6, "uint16", equipment.type === 0x3 ? 0x4 : equipment.type);
       setInt(itemInt.offset + 0x9, "uint8", 0x0);
-      setInt(itemInt.offset + 0xa, "uint16", equipment.type === 0x0 ? equipment.value1! : 0x0); // Attack
+      setInt(itemInt.offset + 0xa, "uint16", equipment.type === 0x0 ? value1 : 0x0); // Attack
       setInt(itemInt.offset + 0xc, "uint16", equipment.type === 0x0 ? equipment.value2! : 0x0); // Hit
-      setInt(itemInt.offset + 0xe, "uint16", equipment.type === 0x1 ? equipment.value1! : 0x0); // Defense
-      setInt(itemInt.offset + 0x10, "uint16", equipment.type === 0x2 ? equipment.value1! : 0x0); // Evasion
+      setInt(itemInt.offset + 0xe, "uint16", equipment.type === 0x1 ? value1 : 0x0); // Defense
+      setInt(itemInt.offset + 0x10, "uint16", equipment.type === 0x2 ? value1 : 0x0); // Evasion
     }
 
     if (type === "inventory") {
@@ -566,18 +572,22 @@ export function getPersonaNames(type: string, slotIndex: number): Resource {
   return names;
 }
 
-function getResourceName(resource: { name: string; fesName?: string }): string {
-  if (resource.fesName && isFesSave()) {
-    return resource.fesName;
+function getResourceName(resource: { name: string | string[] }): string {
+  if (!Array.isArray(resource.name)) {
+    return resource.name;
   }
 
-  return resource.name;
+  if (resource.name[1] && isFesSave()) {
+    return resource.name[1];
+  }
+
+  return resource.name[0];
 }
 
 export function getResourceNames(type: string): Resource {
   const names: Resource = {};
 
-  let table: { index: number; name: string; fes?: boolean }[] = [];
+  let table: { index: number; name: string | string[]; fes?: boolean }[] = [];
 
   switch (type) {
     case "difficulties":
