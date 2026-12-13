@@ -26,6 +26,7 @@ import type {
   ItemString,
   ItemTab,
   Resource,
+  ResourceGroups,
 } from "$lib/types";
 
 import { answerParseItemAdapter } from "./utils/answer";
@@ -33,6 +34,7 @@ import { asiaParseItemAdapter } from "./utils/asia";
 import { COMPENDIUM_COUNT } from "./utils/constants";
 import { fesParseItemAdapter } from "./utils/fes";
 import {
+  arcanaList,
   characterLevels,
   difficultyList,
   equipmentEffectList,
@@ -604,6 +606,24 @@ export function getPersonaNames(type: string, slotIndex: number): Resource {
   }
 
   return names;
+}
+
+export function getPersonasResourceGroups(): ResourceGroups {
+  return arcanaList.reduce((groups: ResourceGroups, arcana) => {
+    groups.push({
+      name: arcana.name,
+      options: personaList
+        .filter((persona) => {
+          return (
+            (!isFesSave() && persona.arcana[0] === arcana.index) ||
+            (isFesSave() && persona.arcana[1] === arcana.index)
+          );
+        })
+        .map((persona) => persona.index),
+    });
+
+    return groups;
+  }, []);
 }
 
 function getResourceName(resource: { name: string | string[] }): string {

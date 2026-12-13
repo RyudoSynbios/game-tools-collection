@@ -11,7 +11,6 @@ import {
   itemTypes,
   keyItemList,
   personaList,
-  personasGroups,
   requestList,
   skillsGroups,
   socialLinkList,
@@ -1434,7 +1433,7 @@ const template: GameJson = {
   },
   resourcesGroups: {
     equipments: equipmentsGroups,
-    personas: personasGroups,
+    personas: "getPersonasResourceGroups()",
     skills: skillsGroups,
   },
   resourcesOrder: {
