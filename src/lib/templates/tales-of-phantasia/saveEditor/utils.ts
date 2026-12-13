@@ -7,6 +7,7 @@ import {
   resetState,
   unpackFile,
 } from "$lib/utils/common/playstation";
+import { experienceToLevel } from "$lib/utils/format";
 import { getClosestItem } from "$lib/utils/parser";
 
 import type {
@@ -249,14 +250,7 @@ export function afterSetInt(item: Item): void {
     let level = 1;
 
     if (experience < characterLevels[98]) {
-      for (let i = 0; i < characterLevels.length; i += 1) {
-        if (
-          experience >= characterLevels[i] &&
-          (!characterLevels[i + 1] || experience < characterLevels[i + 1])
-        ) {
-          level += i;
-        }
-      }
+      level = experienceToLevel(experience, characterLevels);
     } else {
       level = 99 + Math.floor((experience - characterLevels[98]) / 106920);
     }

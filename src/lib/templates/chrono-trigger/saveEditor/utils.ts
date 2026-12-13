@@ -3,6 +3,7 @@ import { get } from "svelte/store";
 import { fileHeaderShift } from "$lib/stores";
 import { getInt, getString, setInt } from "$lib/utils/bytes";
 import { formatChecksum } from "$lib/utils/checksum";
+import { experienceToLevel } from "$lib/utils/format";
 import { getItem, updateResources } from "$lib/utils/parser";
 
 import type {
@@ -281,16 +282,7 @@ export function afterSetInt(item: Item): void {
 
     const experience = getInt(itemInt.offset, "uint24");
 
-    let level = 1;
-
-    for (let i = 0; i < characterLevels.length; i += 1) {
-      if (
-        experience >= characterLevels[i] &&
-        (!characterLevels[i + 1] || experience < characterLevels[i + 1])
-      ) {
-        level += i;
-      }
-    }
+    const level = experienceToLevel(experience, characterLevels);
 
     let nextExperience = characterLevels[level] || characterLevels[0];
 

@@ -4,6 +4,7 @@ import {
   getInt,
   setInt,
 } from "$lib/utils/bytes";
+import { experienceToLevel } from "$lib/utils/format";
 import { getItem, getResource, updateResources } from "$lib/utils/parser";
 
 import {
@@ -157,16 +158,7 @@ export function overrideGetInt(item: Item): [boolean, number | undefined] {
 
     const experience = getInt(itemInt.offset, "uint32");
 
-    let level = 1;
-
-    for (let i = 0; i < partyLevels.length; i += 1) {
-      if (
-        experience >= partyLevels[i] &&
-        (!partyLevels[i + 1] || experience < partyLevels[i + 1])
-      ) {
-        level += i;
-      }
-    }
+    const level = experienceToLevel(experience, partyLevels);
 
     return [true, level];
   } else if ("id" in item && item.id?.match(/outfit-/)) {
@@ -189,16 +181,7 @@ export function overrideGetInt(item: Item): [boolean, number | undefined] {
 
     const experience = getInt(itemInt.offset, "uint32");
 
-    let level = 1;
-
-    for (let i = 0; i < craftmanshipLevels.length; i += 1) {
-      if (
-        experience >= craftmanshipLevels[i] &&
-        (!craftmanshipLevels[i + 1] || experience < craftmanshipLevels[i + 1])
-      ) {
-        level += i;
-      }
-    }
+    const level = experienceToLevel(experience, craftmanshipLevels);
 
     return [true, level];
   } else if ("id" in item && item.id?.match(/completionTime-/)) {
@@ -351,16 +334,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
 
     const experience = getInt(itemInt.offset, "uint32");
 
-    let level = 1;
-
-    for (let i = 0; i < levels.length; i += 1) {
-      if (
-        experience >= levels[i] &&
-        (!levels[i + 1] || experience < levels[i + 1])
-      ) {
-        level += i;
-      }
-    }
+    const level = experienceToLevel(experience, levels);
 
     setInt(itemInt.offset - 0x20, "uint8", level);
   } else if ("id" in item && item.id?.match(/materia-/)) {
@@ -415,14 +389,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
     let level = 1;
 
     if (materia) {
-      for (let i = 0; i < materia.ap.length; i += 1) {
-        if (
-          ap >= materia.ap[i] &&
-          (!materia.ap[i + 1] || ap < materia.ap[i + 1])
-        ) {
-          level = i + 1;
-        }
-      }
+      level = experienceToLevel(ap, materia.ap);
     }
 
     setInt(itemInt.offset + 0x8, "uint8", level);

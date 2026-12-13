@@ -1,5 +1,6 @@
 import { getInt, setInt } from "$lib/utils/bytes";
 import { formatChecksum, generateCrcCcitt } from "$lib/utils/checksum";
+import { experienceToLevel } from "$lib/utils/format";
 
 import { Item, ItemChecksum, ItemInt } from "$lib/types";
 
@@ -36,16 +37,7 @@ export function overrideGetInt(item: Item): [boolean, number | undefined] {
 
     const experience = getInt(itemInt.offset, "uint32", { bigEndian: true });
 
-    let level = 1;
-
-    for (let i = 0; i < characterLevels.length; i += 1) {
-      if (
-        experience >= characterLevels[i] &&
-        (!characterLevels[i + 1] || experience < characterLevels[i + 1])
-      ) {
-        level += i;
-      }
-    }
+    const level = experienceToLevel(experience, characterLevels);
 
     return [true, level];
   }

@@ -502,6 +502,24 @@ export function utilsExists(name: string): boolean {
   return typeof $gameUtils[name] === "function";
 }
 
+export function experienceToLevel(
+  experience: number,
+  levels: number[],
+): number {
+  let level = 1;
+
+  for (let i = 0; i < levels.length; i += 1) {
+    if (
+      experience >= levels[i] &&
+      (!levels[i + 1] || experience < levels[i + 1])
+    ) {
+      level += i;
+    }
+  }
+
+  return level;
+}
+
 // Adapted from ThreeJS
 
 // prettier-ignore

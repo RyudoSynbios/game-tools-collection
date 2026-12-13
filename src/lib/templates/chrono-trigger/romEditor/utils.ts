@@ -3,7 +3,7 @@ import { get } from "svelte/store";
 import { dataViewAlt, gameRegion } from "$lib/stores";
 import { getInt, getString, setInt } from "$lib/utils/bytes";
 import { getTileData } from "$lib/utils/common/superNintendo";
-import { clone, getRegionArray } from "$lib/utils/format";
+import { clone, experienceToLevel, getRegionArray } from "$lib/utils/format";
 import { applyPalette } from "$lib/utils/graphics";
 import { getItem, updateResources } from "$lib/utils/parser";
 
@@ -235,16 +235,7 @@ export function afterSetInt(item: Item): void {
 
     const experience = getInt(itemInt.offset, "uint24");
 
-    let level = 1;
-
-    for (let i = 0; i < characterLevels.length; i += 1) {
-      if (
-        experience >= characterLevels[i] &&
-        (!characterLevels[i + 1] || experience < characterLevels[i + 1])
-      ) {
-        level += i;
-      }
-    }
+    const level = experienceToLevel(experience, characterLevels);
 
     let nextExperience = characterLevels[level] || characterLevels[0];
 

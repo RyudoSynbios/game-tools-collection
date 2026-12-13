@@ -12,6 +12,7 @@ import {
   unpackFile,
   type Save,
 } from "$lib/utils/common/playstation2";
+import { experienceToLevel } from "$lib/utils/format";
 import { getClosestItem, getItem, updateResources } from "$lib/utils/parser";
 import { getRegionIndex, getRegionName } from "$lib/utils/validator";
 
@@ -340,16 +341,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
 
     const experience = getInt(itemInt.offset, "uint32");
 
-    let level = 1;
-
-    for (let i = 0; i < characterLevels.length; i += 1) {
-      if (
-        experience >= characterLevels[i] &&
-        (!characterLevels[i + 1] || experience < characterLevels[i + 1])
-      ) {
-        level += i;
-      }
-    }
+    const level = experienceToLevel(experience, characterLevels);
 
     const levelItem = getClosestItem("level", item) as ItemInt;
 
