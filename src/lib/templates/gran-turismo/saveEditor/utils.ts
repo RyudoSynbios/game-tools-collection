@@ -1,7 +1,7 @@
 import { get } from "svelte/store";
 
 import { gameRegion } from "$lib/stores";
-import { copyBytes, getInt, setInt } from "$lib/utils/bytes";
+import { deleteTableEntry, getInt, setInt } from "$lib/utils/bytes";
 import { formatChecksum } from "$lib/utils/checksum";
 import {
   customGetRegions,
@@ -259,15 +259,10 @@ function cleanGarageData(index: number): void {
   let currentCar = getInt(garageOffset, "uint16");
   let carIndex = getInt(offset, "uint8");
 
-  const slots = getInt(garageOffset + 0x2, "uint16");
-
   // If a car is removed and is not the last one on the list, we shift the data upwards
-  if (carIndex === 0x0 && index + 1 < slots) {
-    for (let i = index; i < 0x64; i += 0x1) {
-      moveCarData(i + 0x1, i);
-    }
-
-    clearCarData(0x63);
+  if (carIndex === 0x0) {
+    deleteTableEntry(garageOffset + 0x194, index, 100, 0x60); // Car Data
+    deleteTableEntry(garageOffset + 0x4, index, 100, 0x4); // Price
   }
 
   // Update current car
@@ -374,17 +369,6 @@ export function getPartResources(carIndex: number): PartResource[] {
   }));
 
   return resources;
-}
-
-function moveCarData(indexSrc: number, indexDst: number): void {
-  const carOffsetSrc = garageOffset + 0x194 + indexSrc * 0x60;
-  const carOffsetDst = garageOffset + 0x194 + indexDst * 0x60;
-
-  const priceffsetSrc = garageOffset + 0x4 + indexSrc * 0x4;
-  const priceffsetDst = garageOffset + 0x4 + indexDst * 0x4;
-
-  copyBytes(carOffsetSrc, carOffsetDst, 0x60); // Car Data
-  copyBytes(priceffsetSrc, priceffsetDst, 0x4); // Price
 }
 
 export function onCarChange(index: number): void {

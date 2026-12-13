@@ -210,6 +210,26 @@ export function copyBytes(
   }
 }
 
+export function deleteTableEntry(
+  offset: number,
+  index: number,
+  entryCount: number,
+  entryLength: number,
+  clearInt = 0x0,
+): void {
+  const entryOffset = offset + index * entryLength;
+  const lastEntryOffset = offset + (entryCount - 1) * entryLength;
+  const length = lastEntryOffset - entryOffset;
+
+  if (index + 1 < entryCount) {
+    copyBytes(entryOffset + entryLength, entryOffset, length);
+  }
+
+  for (let i = 0x0; i < entryLength; i += 0x1) {
+    setInt(lastEntryOffset + i, "uint8", clearInt);
+  }
+}
+
 export function dataTypeToLength(
   dataType: Exclude<DataType, "string">,
 ): number {
