@@ -55,6 +55,11 @@
     "manufacturerId": "nintendo"
   },
   {
+    "id": "master-system",
+    "name": "Master System",
+    "manufacturerId": "sega"
+  },
+  {
     "id": "mega-drive",
     "name": "Mega Drive",
     "manufacturerId": "sega"

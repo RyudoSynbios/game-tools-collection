@@ -1164,6 +1164,17 @@
     }
   },
   {
+    "id": "phantasy-star",
+    "name": "Phantasy Star",
+    "platformIds": ["master-system"],
+    "tools": {
+      "saveEditor": {
+        "createdAt": "2026-12-15",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇧🇷"]
+      }
+    }
+  },
+  {
     "id": "pokemon-red-blue-and-yellow",
     "name": "Pokémon Red, Blue and Yellow",
     "platformIds": ["game-boy"],

@@ -86,6 +86,9 @@
         <strong>Dreamcast:</strong> .bin (<i>VMU raw dump</i>), .cdi
       </li>
       <li>
+        <strong>Master System:</strong> .ssm, .srm
+      </li>
+      <li>
         <strong>Mega Drive:</strong> .sav, .srm
       </li>
       <li>
