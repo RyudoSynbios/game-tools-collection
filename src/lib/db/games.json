@@ -708,6 +708,17 @@
     }
   },
   {
+    "id": "golden-axe-warrior",
+    "name": "Golden Axe Warrior",
+    "platformIds": ["master-system"],
+    "tools": {
+      "saveEditor": {
+        "createdAt": "2026-12-15",
+        "regions": ["🇪🇺", "🇺🇸", "🇧🇷"]
+      }
+    }
+  },
+  {
     "id": "golden-sun",
     "name": "Golden Sun",
     "platformIds": ["game-boy-advance"],
