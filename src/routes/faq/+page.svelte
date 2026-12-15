@@ -75,7 +75,7 @@
         <strong>Super Nintendo:</strong> .sav, .srm
       </li>
       <li>
-        <strong>Nintendo 64:</strong> .eep, .fla, .sra, .srm, .n64 (<i
+        <strong>Nintendo 64:</strong> .eep, .fla, .mpk, .sra, .srm, .n64 (<i
           >DexDrive</i
         >)
       </li>

@@ -111,10 +111,7 @@ export interface Game {
   id: string;
   name: string;
   metaName: string;
-  platforms: {
-    id: string;
-    name: string;
-  }[];
+  platforms: Platform[];
   createdAt: string;
   tools: {
     saveEditor?: GameTool;
@@ -124,8 +121,9 @@ export interface Game {
 }
 
 export interface GameTool {
-  compatibilities?: string[];
   regions: string[];
+  compatibilities?: string[];
+  supportedFiles?: string[];
 }
 
 export interface Manufacturer {
@@ -137,6 +135,8 @@ export interface Platform {
   id: string;
   name: string;
   manufacturer: Manufacturer;
+  supportedRomFiles?: string[];
+  supportedSaveFiles?: string[];
 }
 
 export interface GameJson {

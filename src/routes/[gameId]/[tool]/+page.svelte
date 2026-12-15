@@ -26,7 +26,7 @@
     locale,
   } from "$lib/stores";
   import { updateChecksums } from "$lib/utils/checksum";
-  import { formatPlatforms, getGame } from "$lib/utils/db.js";
+  import { formatPlatforms, getGame, getSupportedFiles } from "$lib/utils/db.js";
   import debug from "$lib/utils/debug";
   import { capitalize, setLocalStorage, utilsExists } from "$lib/utils/format";
   import { enrichGameJson } from "$lib/utils/parser";
@@ -45,24 +45,31 @@
 
   let tool = "";
   let toolDetails = {} as GameTool;
+  let type = "";
 
   switch (page.params["tool"]) {
     case "randomizer":
       tool = "Randomizer";
       toolDetails = game.tools.randomizer!;
+      type = "rom";
       break;
     case "rom-editor":
       tool = "Rom Editor";
       toolDetails = game.tools.romEditor!;
+      type = "rom";
       break;
     case "save-editor":
       tool = "Save Editor";
       toolDetails = game.tools.saveEditor!;
+      type = "save";
       break;
   }
 
-  const metaTitle = `${game.metaName} - ${formatPlatforms(game.platforms)} - ${tool}`;
-  const metaDescription = `A ${tool} for ${game.metaName} on ${formatPlatforms(game.platforms)}.${toolDetails.compatibilities ? ` Compatible with ${toolDetails.compatibilities.join(",")}.` : ""} Use a collection of tools to rediscover your favorite games by editing your saves or randomizing gameplay elements.`;
+  const platforms = formatPlatforms(game.platforms);
+  const supoportedFiles = getSupportedFiles(game.platforms, type, toolDetails);
+
+  const metaTitle = `${game.metaName} - ${platforms} - ${tool}`;
+  const metaDescription = `A ${tool} for ${game.metaName} on ${platforms}.${toolDetails.compatibilities ? ` Compatible with ${toolDetails.compatibilities.join(",")}.` : ""} Use a collection of tools to rediscover your favorite games by editing your saves or randomizing gameplay elements.`;
   const metaImage = `${page.url.origin}/img/games/${game.id}/logo.png`;
 
   let logoClickCount = 0;
@@ -407,12 +414,18 @@
         <div class="gtc-tool-details">
           <p>
             Supported platforms:
-            <span>{formatPlatforms(game.platforms)}</span>
+            <span>{platforms}</span>
           </p>
           {#if toolDetails.compatibilities}
             <p>
               Compatible with:
               <span>{toolDetails.compatibilities.join(",")}</span>
+            </p>
+          {/if}
+          {#if supoportedFiles.length > 0}
+            <p>
+              Supported files:
+              <span>{supoportedFiles.join(", ")}</span>
             </p>
           {/if}
         </div>

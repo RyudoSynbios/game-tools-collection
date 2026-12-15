@@ -17,7 +17,6 @@ const template: GameJson = {
       },
     },
     text: "Drag 'n' drop here or click to add a save file.",
-    hint: 'Works with "ff7remake{xxx}.sav" and "ff7remakeplus{xxx}.sav" files.',
     error: "Not a valid save file.",
   },
   items: [

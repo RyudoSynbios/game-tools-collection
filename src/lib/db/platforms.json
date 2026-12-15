@@ -2,22 +2,27 @@
   {
     "id": "game-boy",
     "name": "Game Boy",
-    "manufacturerId": "nintendo"
+    "manufacturerId": "nintendo",
+    "supportedSaveFiles": ["sav", "srm"]
   },
   {
     "id": "game-boy-color",
     "name": "Game Boy Color",
-    "manufacturerId": "nintendo"
+    "manufacturerId": "nintendo",
+    "supportedSaveFiles": ["sav", "srm"]
   },
   {
     "id": "game-boy-advance",
     "name": "Game Boy Advance",
-    "manufacturerId": "nintendo"
+    "manufacturerId": "nintendo",
+    "supportedRomFiles": ["gba"],
+    "supportedSaveFiles": ["sav", "srm", "sps"]
   },
   {
     "id": "nintendo-ds",
     "name": "Nintendo DS",
-    "manufacturerId": "nintendo"
+    "manufacturerId": "nintendo",
+    "supportedSaveFiles": ["dsv", "sav", "dss", "dst", "duc"]
   },
   {
     "id": "nintendo-3ds",
@@ -27,22 +32,29 @@
   {
     "id": "nintendo-entertainment-system",
     "name": "Nintendo Entertainment System",
-    "manufacturerId": "nintendo"
+    "manufacturerId": "nintendo",
+    "supportedSaveFiles": ["sav", "srm"]
   },
   {
     "id": "super-nintendo",
     "name": "Super Nintendo",
-    "manufacturerId": "nintendo"
+    "manufacturerId": "nintendo",
+    "supportedRomFiles": ["sfc"],
+    "supportedSaveFiles": ["sav", "srm"]
   },
   {
     "id": "nintendo-64",
     "name": "Nintendo 64",
-    "manufacturerId": "nintendo"
+    "manufacturerId": "nintendo",
+    "supportedRomFiles": ["z64"],
+    "supportedSaveFiles": ["srm", "n64"]
   },
   {
     "id": "gamecube",
     "name": "GameCube",
-    "manufacturerId": "nintendo"
+    "manufacturerId": "nintendo",
+    "supportedRomFiles": ["iso"],
+    "supportedSaveFiles": ["gci"]
   },
   {
     "id": "wii",
@@ -57,32 +69,41 @@
   {
     "id": "master-system",
     "name": "Master System",
-    "manufacturerId": "sega"
+    "manufacturerId": "sega",
+    "supportedSaveFiles": ["ssm", "srm"]
   },
   {
     "id": "mega-drive",
     "name": "Mega Drive",
-    "manufacturerId": "sega"
+    "manufacturerId": "sega",
+    "supportedRomFiles": ["md"],
+    "supportedSaveFiles": ["sav", "srm"]
   },
   {
     "id": "saturn",
     "name": "Saturn",
-    "manufacturerId": "sega"
+    "manufacturerId": "sega",
+    "supportedRomFiles": ["bin (merged)", "iso"],
+    "supportedSaveFiles": ["bcr", "bkr", "bin"]
   },
   {
     "id": "dreamcast",
     "name": "Dreamcast",
-    "manufacturerId": "sega"
+    "manufacturerId": "sega",
+    "supportedSaveFiles": ["bin", "cdi"]
   },
   {
     "id": "playstation",
     "name": "PlayStation",
-    "manufacturerId": "sony"
+    "manufacturerId": "sony",
+    "supportedRomFiles": ["bin (merged)", "iso"],
+    "supportedSaveFiles": ["mcr", "srm", "psv", "vmp", "gme"]
   },
   {
     "id": "playstation-2",
     "name": "PlayStation 2",
-    "manufacturerId": "sony"
+    "manufacturerId": "sony",
+    "supportedSaveFiles": ["ps2", "psu", "psv"]
   },
   {
     "id": "playstation-3",
@@ -97,7 +118,8 @@
   {
     "id": "pc-engine-cd",
     "name": "PC-Engine CD",
-    "manufacturerId": "nec"
+    "manufacturerId": "nec",
+    "supportedSaveFiles": ["sav", "srm"]
   },
   {
     "id": "steam",

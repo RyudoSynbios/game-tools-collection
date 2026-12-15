@@ -4,7 +4,7 @@ import gamesDb from "$lib/db/games.json";
 import platformsDb from "$lib/db/platforms.json";
 import platformManufacturersDb from "$lib/db/platformsManufacturers.json";
 
-import type { Game, Manufacturer, Platform } from "$lib/types";
+import type { Game, GameTool, Manufacturer, Platform } from "$lib/types";
 
 export function getPlatform(platformId: string): Platform | undefined {
   const platforms = getPlatforms();
@@ -20,6 +20,8 @@ export function getPlatforms(): Platform[] {
       manufacturer: platformManufacturersDb.find(
         (manufacturer) => manufacturer.id === platform.manufacturerId,
       ) as Manufacturer,
+      supportedRomFiles: platform.supportedRomFiles,
+      supportedSaveFiles: platform.supportedSaveFiles,
     });
 
     return platforms;
@@ -109,12 +111,57 @@ export function getGames(options: GameOptions = {}): Game[] {
   return games;
 }
 
-export function formatPlatforms(
-  platforms: { id: string; name: string }[],
-): string {
+export function formatPlatforms(platforms: Platform[]): string {
   return platforms.reduce(
     (platforms, platform) =>
       (platforms += `${platforms ? ", " : ""}${platform.name}`),
     "",
   );
+}
+
+export function getSupportedFiles(
+  platforms: Platform[],
+  type: string,
+  tool: GameTool,
+): string[] {
+  const files: string[] = [];
+
+  platforms.forEach((platform) => {
+    let table: string[] = [];
+
+    if (type === "rom") {
+      table = platform.supportedRomFiles || [];
+    } else if (type === "save") {
+      table = platform.supportedSaveFiles || [];
+    }
+
+    table.forEach((file) => {
+      if (!files.includes(`.${file}`)) {
+        files.push(`.${file}`);
+      }
+    });
+  });
+
+  if (tool.supportedFiles) {
+    files.push(...tool.supportedFiles);
+  }
+
+  const order = [".eep", ".mpk", ".sra", ".fla"];
+
+  files.sort((a, b) => {
+    let indexA = order.indexOf(a);
+    let indexB = order.indexOf(b);
+
+    if (indexA === -1) {
+      indexA = 9999;
+    }
+
+    if (indexB === -1) {
+      indexB = 9999;
+    }
+
+    return indexA - indexB;
+  });
+
+  return files;
 }

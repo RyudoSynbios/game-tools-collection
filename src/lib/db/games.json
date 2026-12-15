@@ -61,7 +61,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2023-12-16",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".sra"]
       }
     }
   },
@@ -72,7 +73,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-07-07",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": ["DATA.SAV", "SYS.DAT"]
       }
     }
   },
@@ -127,7 +129,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-04-04",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".eep"]
       }
     }
   },
@@ -138,7 +141,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-04-16",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇦🇺"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇦🇺"],
+        "supportedFiles": [".eep"]
       }
     }
   },
@@ -149,7 +153,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-09-06",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".eep", ".mpk"]
       }
     }
   },
@@ -160,7 +165,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-03-17",
-        "regions": ["🏳️"]
+        "regions": ["🏳️"],
+        "supportedFiles": ["Story_Slot*.sav"]
       }
     }
   },
@@ -171,7 +177,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2023-12-20",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".eep"]
       },
       "romEditor": {
         "createdAt": "2024-05-27",
@@ -197,7 +204,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-08-16",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".eep", ".mpk"]
       }
     }
   },
@@ -208,8 +216,9 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2023-12-16",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
         "compatibilities": ["Castlevania Advance Collection"],
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "supportedFiles": ["data_008_0000.bin"]
       }
     }
   },
@@ -220,7 +229,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-10-15",
-        "regions": ["🏳️"]
+        "regions": ["🏳️"],
+        "supportedFiles": ["BuildSave_*.sav"]
       }
     }
   },
@@ -231,8 +241,9 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2023-12-16",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
         "compatibilities": ["Castlevania Advance Collection"],
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "supportedFiles": ["data_008_0000.bin"]
       },
       "romEditor": {
         "createdAt": "2023-12-16",
@@ -247,8 +258,9 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-03-24",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
         "compatibilities": ["Castlevania Dominus Collection"],
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "supportedFiles": ["data_008_0000.bin"]
       }
     }
   },
@@ -259,8 +271,9 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-02-19",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
         "compatibilities": ["Castlevania Advance Collection"],
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "supportedFiles": ["data_008_0000.bin"]
       }
     }
   },
@@ -271,8 +284,9 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-11-21",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇰🇷"],
         "compatibilities": ["Castlevania Dominus Collection"],
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇰🇷"]
+        "supportedFiles": ["data_008_0000.bin"]
       }
     }
   },
@@ -283,8 +297,9 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-08-02",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
         "compatibilities": ["Castlevania Dominus Collection"],
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "supportedFiles": ["data_008_0000.bin"]
       }
     }
   },
@@ -347,7 +362,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-11-29",
-        "regions": ["🏳️"]
+        "regions": ["🏳️"],
+        "supportedFiles": ["SAVEDATA_PROGRESS.sav"]
       }
     }
   },
@@ -381,8 +397,9 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-10-01",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇰🇷"],
         "compatibilities": ["Devil May Cry HD Collection"],
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇰🇷"]
+        "supportedFiles": ["dmc1.sav"]
       }
     }
   },
@@ -393,7 +410,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-08-16",
-        "regions": ["🏳️"]
+        "regions": ["🏳️"],
+        "supportedFiles": [".d2s"]
       }
     }
   },
@@ -404,7 +422,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-06-04",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".eep"]
       }
     }
   },
@@ -415,7 +434,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-12-12",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": ["DISSIDIA.BIN"]
       }
     }
   },
@@ -426,7 +446,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-11-04",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".eep"]
       }
     }
   },
@@ -477,11 +498,12 @@
   {
     "id": "dragon-ball-z-budokai-tenkaichi-2",
     "name": "Dragon Ball Z: Budokai Tenkaichi 2",
-    "platformIds": ["wii", "playstation-2"],
+    "platformIds": ["playstation-2", "wii"],
     "tools": {
       "saveEditor": {
         "createdAt": "2025-09-14",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇰🇷"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇰🇷"],
+        "supportedFiles": ["DBZT2", "DBZSN"]
       }
     }
   },
@@ -525,7 +547,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-07-14",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".sra"]
       }
     }
   },
@@ -569,7 +592,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-05-20",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪", "🇪🇸"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪", "🇪🇸"],
+        "supportedFiles": [".ff7"]
       }
     }
   },
@@ -580,7 +604,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-01-05",
-        "regions": ["🏳️"]
+        "regions": ["🏳️"],
+        "supportedFiles": ["ff7remake*.sav", "ff7remakeplus*.sav"]
       }
     }
   },
@@ -591,7 +616,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-05-01",
-        "regions": ["🏳️"]
+        "regions": ["🏳️"],
+        "supportedFiles": ["ff7rebirth*.sav"]
       }
     }
   },
@@ -602,8 +628,9 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-12-29",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪", "🇮🇹", "🇪🇸"],
         "compatibilities": ["Fantasy VIII Remastered"],
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪", "🇮🇹", "🇪🇸"]
+        "supportedFiles": [".ff8"]
       }
     }
   },
@@ -625,8 +652,9 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-10-29",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪", "🇮🇹", "🇪🇸", "🇦🇺"],
         "compatibilities": ["Final Fantasy X HD Remaster"],
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪", "🇮🇹", "🇪🇸", "🇦🇺"]
+        "supportedFiles": ["ffx_*"]
       }
     }
   },
@@ -703,7 +731,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-02-20",
-        "regions": ["🇪🇺", "🇺🇸"]
+        "regions": ["🇪🇺", "🇺🇸"],
+        "supportedFiles": [".mpk"]
       }
     }
   },
@@ -751,7 +780,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2023-12-16",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".eep"]
       }
     }
   },
@@ -773,8 +803,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2023-12-16",
-        "compatibilities": ["Grandia HD Remaster"],
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪"],
+        "compatibilities": ["Grandia HD Remaster"]
       }
     }
   },
@@ -785,8 +815,9 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-08-04",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
         "compatibilities": ["Grandia II HD Remaster"],
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "supportedFiles": [".vms"]
       }
     }
   },
@@ -797,7 +828,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-10-06",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": ["YUSHA30.BIN"]
       }
     }
   },
@@ -809,7 +841,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-12-17",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪"],
+        "supportedFiles": [".mpk"]
       }
     }
   },
@@ -831,8 +864,9 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-03-04",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪", "🇮🇹", "🇪🇸", "🇦🇺"],
         "compatibilities": ["Kingdom Hearts HD 1.5 ReMIX"],
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪", "🇮🇹", "🇪🇸", "🇦🇺"]
+        "supportedFiles": ["KHFM_WW.png"]
       }
     }
   },
@@ -843,8 +877,9 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-08-09",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪", "🇮🇹", "🇪🇸", "🇦🇺"],
         "compatibilities": ["Kingdom Hearts HD 2.5 ReMIX"],
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪", "🇮🇹", "🇪🇸", "🇦🇺"]
+        "supportedFiles": ["KHIIFM_WW.png"]
       }
     }
   },
@@ -921,7 +956,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2023-12-29",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".fla"]
       }
     }
   },
@@ -932,7 +968,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-06-20",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".sra"]
       }
     }
   },
@@ -987,7 +1024,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-05-24",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇦🇺"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇦🇺"],
+        "supportedFiles": ["zeldaTp.dat"]
       }
     }
   },
@@ -1010,7 +1048,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-11-24",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇦🇺"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇦🇺"],
+        "supportedFiles": [".eep"]
       }
     }
   },
@@ -1021,7 +1060,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-07-15",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".eep"]
       }
     }
   },
@@ -1032,7 +1072,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-10-07",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".eep"]
       }
     }
   },
@@ -1043,7 +1084,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-03-18",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".eep"]
       }
     }
   },
@@ -1065,7 +1107,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-10-04",
-        "regions": ["🇪🇺", "🇺🇸"]
+        "regions": ["🇪🇺", "🇺🇸"],
+        "supportedFiles": [".mpk"]
       }
     }
   },
@@ -1076,7 +1119,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-06-27",
-        "regions": ["🇪🇺", "🇺🇸", "🇫🇷", "🇩🇪", "🇮🇹", "🇪🇸"]
+        "regions": ["🇪🇺", "🇺🇸", "🇫🇷", "🇩🇪", "🇮🇹", "🇪🇸"],
+        "supportedFiles": [".eep"]
       }
     }
   },
@@ -1087,7 +1131,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-06-26",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": ["save.dat"]
       }
     }
   },
@@ -1114,7 +1159,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-12-19",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".mpk"]
       }
     }
   },
@@ -1126,7 +1172,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-01-28",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".mpk", ".sra"]
       }
     }
   },
@@ -1137,7 +1184,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-11-15",
-        "regions": ["🏳️"]
+        "regions": ["🏳️"],
+        "supportedFiles": ["KSSaveData*", "SaveData*.sav"]
       }
     }
   },
@@ -1148,7 +1196,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-11-15",
-        "regions": ["🏳️"]
+        "regions": ["🏳️"],
+        "supportedFiles": ["MJSaveData*", "SaveData*.sav"]
       }
     }
   },
@@ -1159,7 +1208,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-04-04",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".fla"]
       }
     }
   },
@@ -1214,7 +1264,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-03-05",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪", "🇮🇹", "🇪🇸", "🇦🇺"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪", "🇮🇹", "🇪🇸", "🇦🇺"],
+        "supportedFiles": [".fla"]
       }
     }
   },
@@ -1247,7 +1298,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-02-10",
-        "regions": ["🇪🇺", "🇺🇸"]
+        "regions": ["🇪🇺", "🇺🇸"],
+        "supportedFiles": [".mpk"]
       }
     }
   },
@@ -1269,7 +1321,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-03-17",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪"],
+        "supportedFiles": ["savedat*.dat"]
       }
     }
   },
@@ -1280,7 +1333,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2024-08-31",
-        "regions": ["🏳️"]
+        "regions": ["🏳️"],
+        "supportedFiles": [".rcdat"]
       }
     }
   },
@@ -1314,8 +1368,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-12-11",
-        "compatibilities": ["Shin Megami Tensei: Persona 3 FES"],
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇰🇷"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇰🇷"],
+        "compatibilities": ["Shin Megami Tensei: Persona 3 FES"]
       }
     }
   },
@@ -1513,7 +1567,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-04-03",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".eep"]
       }
     }
   },
@@ -1524,7 +1579,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-09-16",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇦🇺", "🇰🇷"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇦🇺", "🇰🇷"],
+        "supportedFiles": ["GameData.bin"]
       }
     }
   },
@@ -1535,7 +1591,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-12-13",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇰🇷"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇰🇷"],
+        "supportedFiles": ["GameData.bin"]
       }
     }
   },
@@ -1601,7 +1658,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2023-12-16",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇦🇺"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇦🇺"],
+        "supportedFiles": [".sra"]
       }
     }
   },
@@ -1623,7 +1681,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-06-11",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇦🇺", "🇨🇦", "🇰🇷"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇦🇺", "🇨🇦", "🇰🇷"],
+        "supportedFiles": ["autosv0.bin", "advsv0.bin"]
       }
     }
   },
@@ -1689,7 +1748,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2025-06-23",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": ["savedata.bk"]
       }
     }
   },
@@ -1790,7 +1850,8 @@
     "tools": {
       "saveEditor": {
         "createdAt": "2026-07-10",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"],
+        "supportedFiles": [".eep"]
       }
     }
   }

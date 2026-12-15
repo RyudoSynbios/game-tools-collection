@@ -23,7 +23,6 @@ const template: GameJson = {
       },
     },
     text: "Drag 'n' drop here or click to add a save file.",
-    hint: 'Works with "savedata.bk" files.',
     error: "Not a valid save file.",
   },
   items: [
