@@ -36,7 +36,6 @@ const template: GameJson = {
   },
   items: [
     {
-      id: "slots",
       length: 0x400,
       type: "container",
       instanceType: "tabs",

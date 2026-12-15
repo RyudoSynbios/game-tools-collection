@@ -21,6 +21,7 @@ test.describe(game, () => {
   // prettier-ignore
   const tests: Test[] = [
     // Master System
+    ["should load an empty save"                        , "master-system/empty.ssm"         , ["r|europe"]],
     ["should load a standard save (Europe, USA)"        , "master-system/europeusa.ssm"     , ["r|europe", 't|["Slot 2","Slot 5"]', "s|5", "i|PASS"]],
     ["should load a standard save (Europe, USA) (Rev A)", "master-system/europeusa-reva.ssm", ["r|usa"   , 't|["Slot 3","Slot 4"]', "s|3", "i|PASS"]],
     ["should load a standard save (Japan)"              , "master-system/japan.ssm"         , ["r|japan" , 't|["Slot 4"]'         , "s|4", "i|ゴウカク"]],

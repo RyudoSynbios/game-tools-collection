@@ -302,9 +302,9 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
   if ("id" in item && item.id?.match(/characterLevel-/)) {
     const itemInt = item as ItemInt;
 
-    const [characterIndex] = item.id.splitInt();
+    const [index] = item.id.splitInt();
 
-    const characterCurve = characterLevels[characterIndex];
+    const characterCurve = characterLevels[index];
 
     const level = getInt(itemInt.offset, "uint8");
     const experience = characterCurve[level - 1] || characterCurve[0];
@@ -313,9 +313,9 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
   } else if ("id" in item && item.id?.match(/characterExperience-/)) {
     const itemInt = item as ItemInt;
 
-    const [characterIndex] = item.id.splitInt();
+    const [index] = item.id.splitInt();
 
-    const characterCurve = characterLevels[characterIndex];
+    const characterCurve = characterLevels[index];
 
     const experience = getInt(itemInt.offset, "uint32");
 
