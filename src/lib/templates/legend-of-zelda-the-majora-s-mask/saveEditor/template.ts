@@ -392,11 +392,19 @@ const template: GameJson = {
                           flex: true,
                           items: [
                             {
+                              id: "sword",
                               name: "Sword",
                               offset: 0x6d,
                               type: "variable",
                               dataType: "lower4",
                               resource: "swords",
+                            },
+                            {
+                              name: "Equipped Sword",
+                              offset: 0x4c,
+                              type: "variable",
+                              dataType: "uint8",
+                              hidden: true,
                             },
                             {
                               name: "Shield",

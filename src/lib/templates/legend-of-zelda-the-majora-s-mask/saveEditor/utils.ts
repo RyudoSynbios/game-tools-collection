@@ -371,6 +371,26 @@ export function afterSetInt(item: Item): void {
     const int = getInt(itemInt.offset, "uint32", { bigEndian: true });
 
     setInt(itemInt.offset + 0x4, "uint32", int, { bigEndian: true });
+  } else if ("id" in item && item.id === "sword") {
+    const itemInt = item as ItemInt;
+
+    const sword = getInt(itemInt.offset, "lower4");
+
+    let itemIndex = 0xff;
+
+    switch (sword) {
+      case 0x1:
+        itemIndex = 0x4d;
+        break;
+      case 0x2:
+        itemIndex = 0x4e;
+        break;
+      case 0x3:
+        itemIndex = 0x4f;
+        break;
+    }
+
+    setInt(itemInt.offset - 0x21, "uint8", itemIndex);
   }
 }
 
