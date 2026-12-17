@@ -3,12 +3,12 @@ import type { Resource, ResourceGroups } from "$lib/types";
 export const itemQuantites: {
   [key: string]: {
     shift: number;
-    valuesMax: number[];
+    maxValues: number[];
   };
 } = {
   rupees: {
     shift: 0xe,
-    valuesMax: [200, 1000, 5000],
+    maxValues: [200, 1000, 5000],
   },
 };
 

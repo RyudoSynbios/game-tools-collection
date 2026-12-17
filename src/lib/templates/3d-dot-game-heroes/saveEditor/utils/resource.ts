@@ -5,16 +5,16 @@ export type SwordType = keyof Omit<(typeof swords)[number], "index" | "name">;
 export const itemQuantites: {
   [key: string]: {
     shift: number;
-    valuesMax: number[];
+    maxValues: number[];
   };
 } = {
   bombs: {
     shift: 0x4b,
-    valuesMax: [0, 10, 20, 30, 40],
+    maxValues: [0, 10, 20, 30, 40],
   },
   arrows: {
     shift: 0x55,
-    valuesMax: [0, 15, 30, 60, 99],
+    maxValues: [0, 15, 30, 60, 99],
   },
 };
 

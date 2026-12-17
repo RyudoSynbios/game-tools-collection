@@ -17,7 +17,7 @@ test.beforeAll(async ({ browser }) => initPage(browser, `${game}/save-editor`));
 test.beforeEach(async () => ejectFile());
 
 test.describe(game, () => {
-  defaultTests(game, ["nintendo-64"]);
+  defaultTests(game, ["nintendo-64", "gamecube"]);
 
   test("should not load an empty standard save", async () => {
     await saveShouldBeRejected(`${game}/nintendo-64/empty.fla`);

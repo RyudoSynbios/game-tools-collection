@@ -43,11 +43,11 @@ export function overrideItem(item: Item): Item {
   if ("id" in item && item.id === "valueRupees") {
     const itemInt = item as ItemInt;
 
-    const { shift, valuesMax } = itemQuantites.rupees;
+    const { shift, maxValues } = itemQuantites.rupees;
 
     const upgrade = getInt(itemInt.offset + shift, "uint8");
 
-    itemInt.max = valuesMax[upgrade];
+    itemInt.max = maxValues[upgrade];
   } else if ("id" in item && item.id === "magic") {
     const itemInt = item as ItemInt;
 
@@ -227,7 +227,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
   } else if ("id" in item && item.id === "maxRupees") {
     const itemInt = item as ItemInt;
 
-    const { shift, valuesMax } = itemQuantites.rupees;
+    const { shift, maxValues } = itemQuantites.rupees;
 
     let value = getInt(itemInt.offset - shift, "uint16", {
       bigEndian: true,
@@ -235,7 +235,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
 
     const upgrade = getInt(itemInt.offset, "uint8");
 
-    value = Math.min(value, valuesMax[upgrade]);
+    value = Math.min(value, maxValues[upgrade]);
 
     setInt(itemInt.offset - shift, "uint16", value, {
       bigEndian: true,

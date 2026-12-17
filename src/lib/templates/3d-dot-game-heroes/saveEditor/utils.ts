@@ -109,11 +109,11 @@ export function overrideItem(item: Item): Item {
 
     const [, type] = item.id.split("-");
 
-    const { shift, valuesMax } = itemQuantites[type];
+    const { shift, maxValues } = itemQuantites[type];
 
     const upgrade = getInt(itemInt.offset + shift, "uint8");
 
-    itemInt.max = valuesMax[upgrade];
+    itemInt.max = maxValues[upgrade];
   } else if ("id" in item && item.id?.match(/bottle-/)) {
     const itemInt = item as ItemInt;
 
@@ -306,12 +306,12 @@ export function afterSetInt(item: Item): void {
 
     const [, type] = item.id.split("-");
 
-    const { shift, valuesMax } = itemQuantites[type];
+    const { shift, maxValues } = itemQuantites[type];
 
     let value = getInt(itemInt.offset - shift, "uint8");
     const upgrade = getInt(itemInt.offset, "uint8");
 
-    value = Math.min(value, valuesMax[upgrade]);
+    value = Math.min(value, maxValues[upgrade]);
 
     setInt(itemInt.offset - shift, "uint8", value);
   } else if ("id" in item && item.id?.match(/swordStatus-/)) {

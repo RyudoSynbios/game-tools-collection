@@ -17,7 +17,7 @@ test.beforeAll(async ({ browser }) => initPage(browser, `${game}/save-editor`));
 test.beforeEach(async () => ejectFile());
 
 test.describe(game, () => {
-  defaultTests(game, ["playstation-2"]);
+  defaultTests(game, ["playstation-2", "wii"]);
 
   test("should not load a deleted standard save", async () => {
     await saveShouldBeRejected(`${game}/playstation-2/deleted.ps2`);

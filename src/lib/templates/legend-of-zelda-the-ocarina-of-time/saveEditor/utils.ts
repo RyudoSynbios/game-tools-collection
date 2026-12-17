@@ -152,13 +152,13 @@ export function overrideItem(item: Item): Item {
 
     const [, type] = item.id.split("-");
 
-    const { shift, bitStart, valuesMax } = itemQuantites[type];
+    const { shift, bitStart, maxValues } = itemQuantites[type];
 
     const upgrade = getInt(itemInt.offset + shift, "uint8", {
       binary: { bitStart, bitLength: 2 },
     });
 
-    itemInt.max = valuesMax[upgrade];
+    itemInt.max = maxValues[upgrade];
   } else if ("id" in item && item.id === "magic") {
     const itemInt = item as ItemInt;
 
@@ -369,7 +369,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
 
     const [, type] = item.id.split("-");
 
-    const { shift, dataType, valuesMax } = itemQuantites[type];
+    const { shift, dataType, maxValues } = itemQuantites[type];
 
     let value = getInt(itemInt.offset - shift, dataType, {
       bigEndian: dataType === "uint16",
@@ -379,7 +379,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
       binary: itemInt.binary,
     });
 
-    value = Math.min(value, valuesMax[upgrade]);
+    value = Math.min(value, maxValues[upgrade]);
 
     setInt(itemInt.offset - shift, dataType, value, {
       bigEndian: dataType === "uint16",

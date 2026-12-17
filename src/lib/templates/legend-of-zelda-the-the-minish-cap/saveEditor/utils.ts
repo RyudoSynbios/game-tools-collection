@@ -110,11 +110,11 @@ export function overrideItem(item: Item): Item {
 
     const [, type] = item.id.split("-");
 
-    const { shift, valuesMax } = itemQuantites[type];
+    const { shift, maxValues } = itemQuantites[type];
 
     const upgrade = getInt(itemInt.offset + shift, "uint8");
 
-    itemInt.max = valuesMax[upgrade];
+    itemInt.max = maxValues[upgrade];
   } else if ("id" in item && item.id?.match(/charmDuration-/)) {
     const itemInt = item as ItemInt;
 
@@ -164,13 +164,13 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
 
     const [, type] = item.id.split("-");
 
-    const { shift, dataType, valuesMax } = itemQuantites[type];
+    const { shift, dataType, maxValues } = itemQuantites[type];
 
     let value = getInt(itemInt.offset - shift, dataType);
 
     const upgrade = getInt(itemInt.offset, "uint8");
 
-    value = Math.min(value, valuesMax[upgrade]);
+    value = Math.min(value, maxValues[upgrade]);
 
     setInt(itemInt.offset - shift, dataType, value);
   } else if ("id" in item && item.id?.match(/bottle-/)) {
