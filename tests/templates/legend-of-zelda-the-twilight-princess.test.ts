@@ -16,7 +16,7 @@ test.beforeAll(async ({ browser }) => initPage(browser, `${game}/save-editor`));
 test.beforeEach(async () => ejectFile());
 
 test.describe(game, () => {
-  defaultTests(game, ["gamecube", "wii"]);
+  defaultTests(game, ["gamecube", "wii", "wiiu"]);
 
   // prettier-ignore
   const tests: Test[] = [
@@ -34,6 +34,10 @@ test.describe(game, () => {
     ["should load a standard Wii save (Europe)"        , "wii/europe/zeldaTp.dat"       , ["r|europe", 't|["Slot 1","Slot 3"]', "s|1", "c|0x0000b0d6ffff449e", "i|PASS", "w|QASS", "c|0x0000b0d7ffff449d"]],
     ["should load a standard Wii save (USA)"           , "wii/usa/zeldaTp.dat"          , ["r|usa"   , 't|["Slot 2","Slot 3"]', "s|3", "c|0x00005c43ffff9931", "i|PASS", "w|QASS", "c|0x00005c44ffff9930"]],
     ["should load a standard Wii save (Japan)"         , "wii/japan/zeldaTp.dat"        , ["r|japan" , 't|["Slot 1","Slot 2"]', "s|1", "c|0x0000beadffff36c7", "i|PASS", "w|QASS", "c|0x0000beaeffff36c6"]],
+    // Wii U
+    ["should load a standard Wii U save (Europe)"      , "wiiu/europe/ZTP00.dat"        , ["r|europe"                                , "c|0x00007b1fffff76e9", "i|PASS", "w|QASS", "c|0x00007b20ffff76e8"]],
+    ["should load a standard Wii U save (USA)"         , "wiiu/usa/ZTP01.dat"           , ["r|usa"                                   , "c|0x000079ecffff781c", "i|PASS", "w|QASS", "c|0x000079edffff781b"]],
+    ["should load a standard Wii U save (Japan)"       , "wiiu/japan/ZTP02.dat"         , ["r|japan"                                 , "c|0x00007ab2ffff7756", "i|PASS", "w|QASS", "c|0x00007ab3ffff7755"]],
   ];
 
   tests.forEach(([title, saveFilePath, args]) => {

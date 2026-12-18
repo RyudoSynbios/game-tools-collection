@@ -1020,12 +1020,13 @@
   {
     "id": "legend-of-zelda-the-twilight-princess",
     "name": "Legend of Zelda, The: Twilight Princess",
-    "platformIds": ["gamecube", "wii"],
+    "platformIds": ["gamecube", "wii", "wiiu"],
     "tools": {
       "saveEditor": {
         "createdAt": "2026-05-24",
         "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇦🇺"],
-        "supportedFiles": ["zeldaTp.dat"]
+        "compatibilities": ["Legend of Zelda, The: Twilight Princess HD"],
+        "supportedFiles": ["zeldaTp.dat", "ZTP*.dat"]
       }
     }
   },

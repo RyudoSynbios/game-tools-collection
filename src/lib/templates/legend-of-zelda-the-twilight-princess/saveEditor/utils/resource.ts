@@ -3,21 +3,33 @@ import type { Resource } from "$lib/types";
 export const itemQuantites: {
   [key: string]: {
     shift?: number;
-    valuesMax: number[];
+    maxValues: number[][];
   };
 } = {
   rupees: {
     shift: 0x15,
-    valuesMax: [300, 600, 1000],
+    maxValues: [
+      [300, 600, 1000],
+      [500, 1000, 2000, 9999],
+    ],
   },
   bombs: {
-    valuesMax: [30, 60],
+    maxValues: [
+      [30, 60],
+      [30, 60],
+    ],
   },
   waterBombs: {
-    valuesMax: [15, 30],
+    maxValues: [
+      [15, 30],
+      [15, 30],
+    ],
   },
   bomblings: {
-    valuesMax: [10, 20],
+    maxValues: [
+      [10, 20],
+      [10, 20],
+    ],
   },
 };
 

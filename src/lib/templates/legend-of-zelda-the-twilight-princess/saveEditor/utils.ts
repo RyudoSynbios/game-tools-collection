@@ -8,7 +8,18 @@ import {
   getInt,
   setInt,
 } from "$lib/utils/bytes";
-import { getTime, setTime } from "$lib/utils/common/gamecube";
+import {
+  getTime as getGameCubeTime,
+  setTime as setGameCubeTime,
+} from "$lib/utils/common/gamecube";
+import {
+  getTime as getWiiTime,
+  setTime as setWiiTime,
+} from "$lib/utils/common/wii";
+import {
+  getTime as getWiiUTime,
+  setTime as setWiiUTime,
+} from "$lib/utils/common/wiiu";
 import { capitalize, getPartialValue, makeOperations } from "$lib/utils/format";
 import { getClosestItem } from "$lib/utils/parser";
 
@@ -20,13 +31,17 @@ import type {
   ItemInt,
   ItemSection,
   ItemString,
+  Resource,
 } from "$lib/types";
 
+import { hdParseItemAdapter } from "./utils/hd";
 import { itemQuantites, letterList } from "./utils/resource";
 
 export function setGamePlatform(dataView: DataView, fileName: string): void {
   if (fileName === "zeldaTp.dat") {
     gamePlatform.set(1);
+  } else if (fileName.match(/^ZTP([0-9]+).dat$/)) {
+    gamePlatform.set(2);
   } else {
     gamePlatform.set(0);
   }
@@ -37,12 +52,15 @@ export function initShifts(shifts: number[]): number[] {
 
   if ($gamePlatform === 1) {
     return [...shifts, -0x4040];
+  } else if ($gamePlatform === 2) {
+    return [...shifts, -0x4048];
   }
 
   return shifts;
 }
 
 export function overrideParseItem(item: Item): Item {
+  const $gamePlatform = get(gamePlatform);
   const $gameRegion = get(gameRegion);
 
   if ("id" in item && item.id === "name" && $gameRegion === 2) {
@@ -102,14 +120,16 @@ export function overrideParseItem(item: Item): Item {
     if (type === "items" && index === 8) {
       itemBitflags.flags[3].hidden = true;
     }
-
-    return itemBitflags;
   } else if ("id" in item && item.id === "fishSize" && $gameRegion !== 0) {
     const itemInt = item as ItemInt;
 
     itemInt.operations = undefined;
 
     return itemInt;
+  }
+
+  if ($gamePlatform === 2) {
+    hdParseItemAdapter(item);
   }
 
   return item;
@@ -119,11 +139,11 @@ export function overrideItem(item: Item): Item {
   if ("id" in item && item.id === "valueRupees") {
     const itemInt = item as ItemInt;
 
-    const { shift, valuesMax } = itemQuantites.rupees;
+    const { shift } = itemQuantites.rupees;
 
     const upgrade = getInt(itemInt.offset + shift!, "uint8");
 
-    itemInt.max = valuesMax[upgrade];
+    itemInt.max = getMaxValues("rupees", upgrade);
   } else if ("id" in item && item.id === "tunics") {
     const itemBitflags = item as ItemBitflags;
 
@@ -150,7 +170,7 @@ export function overrideItem(item: Item): Item {
     if (!type) {
       itemInt.max = 0;
     } else {
-      itemInt.max = itemQuantites[type].valuesMax[upgrade];
+      itemInt.max = getMaxValues(type, upgrade);
     }
   } else if ("id" in item && item.id?.match(/maxBombs-/)) {
     const itemInt = item as ItemInt;
@@ -192,10 +212,12 @@ export function overrideGetInt(item: Item): [boolean, number | undefined] {
   } else if ("id" in item && item.id === "dominionRod") {
     const itemInt = item as ItemInt;
 
+    const drrItem = getClosestItem("dominionRodRestored", item) as ItemInt;
+
     let itemIndex = getInt(itemInt.offset, "uint8");
 
     if (itemIndex !== 0xff) {
-      itemIndex |= getInt(itemInt.offset + 0x771, "bit", { bit: 7 }) << 0x8;
+      itemIndex |= getInt(drrItem.offset, "bit", { bit: 7 }) << 0x8;
     }
 
     return [true, itemIndex];
@@ -286,8 +308,10 @@ export function overrideSetInt(item: Item, value: string): boolean {
 
     const itemIndex = parseInt(value);
 
+    const drrItem = getClosestItem("dominionRodRestored", item) as ItemInt;
+
     setInt(itemInt.offset, "uint8", itemIndex & 0xff);
-    setInt(itemInt.offset + 0x771, "bit", itemIndex >> 0x8, { bit: 7 });
+    setInt(drrItem.offset, "bit", itemIndex >> 0x8, { bit: 7 });
 
     return true;
   } else if ("id" in item && item.id === "fishSize" && $gameRegion === 0) {
@@ -338,7 +362,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
   } else if ("id" in item && item.id === "maxRupees") {
     const itemInt = item as ItemInt;
 
-    const { shift, valuesMax } = itemQuantites.rupees;
+    const { shift } = itemQuantites.rupees;
 
     let value = getInt(itemInt.offset - shift!, "uint16", {
       bigEndian: true,
@@ -346,7 +370,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
 
     const upgrade = getInt(itemInt.offset, "uint8");
 
-    value = Math.min(value, valuesMax[upgrade]);
+    value = Math.min(value, getMaxValues("rupees", upgrade));
 
     setInt(itemInt.offset - shift!, "uint16", value, {
       bigEndian: true,
@@ -406,7 +430,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
     if (!type) {
       value = 0;
     } else {
-      value = Math.min(value, itemQuantites[type].valuesMax[upgrade]);
+      value = Math.min(value, getMaxValues(type, upgrade));
     }
 
     setInt(itemInt.offset + 0x42, "uint8", value);
@@ -425,7 +449,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
       if (!type) {
         value = 0;
       } else {
-        value = Math.min(value, itemQuantites[type].valuesMax[upgrade]);
+        value = Math.min(value, getMaxValues(type, upgrade));
       }
 
       setInt(itemInt.offset + 0x17 + i, "uint8", value);
@@ -534,4 +558,72 @@ function getDayTime(offset: number, type: string): number {
   time = Math.round((time - hours) * 60);
 
   return time;
+}
+
+function getMaxValues(type: string, index: number): number {
+  const $gamePlatform = get(gamePlatform);
+
+  const platformIndex = $gamePlatform === 2 ? 1 : 0;
+
+  return itemQuantites[type].maxValues[platformIndex][index];
+}
+
+function getTime(offset: number): number {
+  const $gamePlatform = get(gamePlatform);
+
+  let time = 0;
+
+  switch ($gamePlatform) {
+    case 0:
+      time = getGameCubeTime(offset);
+      break;
+    case 1:
+      time = getWiiTime(offset);
+      break;
+    case 2:
+      time = getWiiUTime(offset);
+      break;
+  }
+
+  return time;
+}
+
+function setTime(offset: number, value: number): void {
+  const $gamePlatform = get(gamePlatform);
+
+  switch ($gamePlatform) {
+    case 0:
+      setGameCubeTime(offset, value);
+      break;
+    case 1:
+      setWiiTime(offset, value);
+      break;
+    case 2:
+      setWiiUTime(offset, value);
+      break;
+  }
+}
+
+export function getWalletNames(type: string) {
+  const $gamePlatform = get(gamePlatform);
+
+  const names: Resource = {};
+
+  if (type === "names") {
+    names[0x0] = "Wallet";
+    names[0x1] = "Big Wallet";
+    names[0x2] = "Giant Wallet";
+
+    if ($gamePlatform === 2) {
+      names[0x3] = "Colossal Wallet";
+    }
+  } else if (type === "values") {
+    const index = $gamePlatform === 2 ? 1 : 0;
+
+    itemQuantites.rupees.maxValues[index].forEach((value, index) => {
+      names[index] = `${value}`;
+    });
+  }
+
+  return names;
 }
