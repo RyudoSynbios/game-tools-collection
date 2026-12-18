@@ -10,11 +10,13 @@ export const itemQuantites: {
     shift: 0x15,
     maxValues: [
       [300, 600, 1000],
+      [300, 600, 1000],
       [500, 1000, 2000, 9999],
     ],
   },
   bombs: {
     maxValues: [
+      [30, 60],
       [30, 60],
       [30, 60],
     ],
@@ -23,10 +25,12 @@ export const itemQuantites: {
     maxValues: [
       [15, 30],
       [15, 30],
+      [15, 30],
     ],
   },
   bomblings: {
     maxValues: [
+      [10, 20],
       [10, 20],
       [10, 20],
     ],

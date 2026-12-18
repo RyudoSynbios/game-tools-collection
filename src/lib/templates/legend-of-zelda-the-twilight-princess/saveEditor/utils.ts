@@ -563,9 +563,7 @@ function getDayTime(offset: number, type: string): number {
 function getMaxValues(type: string, index: number): number {
   const $gamePlatform = get(gamePlatform);
 
-  const platformIndex = $gamePlatform === 2 ? 1 : 0;
-
-  return itemQuantites[type].maxValues[platformIndex][index];
+  return itemQuantites[type].maxValues[$gamePlatform][index];
 }
 
 function getTime(offset: number): number {
@@ -618,9 +616,7 @@ export function getWalletNames(type: string) {
       names[0x3] = "Colossal Wallet";
     }
   } else if (type === "values") {
-    const index = $gamePlatform === 2 ? 1 : 0;
-
-    itemQuantites.rupees.maxValues[index].forEach((value, index) => {
+    itemQuantites.rupees.maxValues[$gamePlatform].forEach((value, index) => {
       names[index] = `${value}`;
     });
   }

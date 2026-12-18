@@ -3,12 +3,15 @@ import type { Resource, ResourceGroups } from "$lib/types";
 export const itemQuantites: {
   [key: string]: {
     shift: number;
-    maxValues: number[];
+    maxValues: number[][];
   };
 } = {
   rupees: {
     shift: 0xe,
-    maxValues: [200, 1000, 5000],
+    maxValues: [
+      [200, 1000, 5000],
+      [500, 1000, 5000],
+    ],
   },
 };
 
@@ -176,6 +179,20 @@ export const treasureCharts = [
   { index: 0x22, type: 0x2, name: "Platform Chart" },
   { index: 0x23, type: 0x2, name: "Beedle's Chart" },
   { index: 0x24, type: 0x2, name: "Submarine Chart" },
+];
+
+export const hdTreasureCharts = [
+  ...treasureCharts.filter(
+    (chart) =>
+      ![0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f].includes(chart.index),
+  ),
+  { index: 0x19, type: 0x1, name: "Treasure Chart 42" },
+  { index: 0x1a, type: 0x0, name: "Triforce Chart 2" },
+  { index: 0x1b, type: 0x1, name: "Treasure Chart 43" },
+  { index: 0x1c, type: 0x0, name: "Triforce Chart 3" },
+  { index: 0x1d, type: 0x1, name: "Treasure Chart 44" },
+  { index: 0x1e, type: 0x1, name: "Treasure Chart 45" },
+  { index: 0x1f, type: 0x1, name: "Treasure Chart 46" },
 ];
 
 export const worldMapLocations = [
