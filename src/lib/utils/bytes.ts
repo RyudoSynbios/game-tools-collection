@@ -1,3 +1,4 @@
+import Long from "long";
 import { get } from "svelte/store";
 
 import {
@@ -320,6 +321,17 @@ export function extractBinary(
   return (number & mask) >>> bitStart;
 }
 
+export function extractBigBinary(
+  low: number,
+  high: number,
+  bitStart: number,
+  bitLength: number,
+): number {
+  const mask = new Long(1).shiftLeft(bitLength).subtract(1);
+
+  return new Long(low, high).shiftRight(bitStart).and(mask).toInt();
+}
+
 export function injectBinary(
   number: number,
   valueToInject: number,
@@ -331,10 +343,25 @@ export function injectBinary(
   const dataTypeValue = dataTypeToValue(dataType);
 
   const base = dataTypeValue >>> (dataTypeLength * 8 - bitLength);
-
   const mask = (dataTypeValue ^ (base << bitStart)) >>> 0x0;
 
   return (valueToInject << bitStart) | (number & mask);
+}
+
+export function injectBigBinary(
+  low: number,
+  high: number,
+  valueToInject: number,
+  bitStart: number,
+  bitLength: number,
+): Long {
+  const bigint = new Long(low, high);
+  const value = new Long(valueToInject);
+
+  const base = Long.NEG_ONE.shiftRightUnsigned(64 - bitLength);
+  const mask = Long.NEG_ONE.xor(base.shiftLeft(bitStart)).toUnsigned();
+
+  return value.shiftLeft(bitStart).or(bigint.and(mask));
 }
 
 interface BooleanOptions {

@@ -338,8 +338,6 @@ function updateInventory(
 
   const index = inventory.findIndex((item) => item.index === itemIndex);
 
-  console.log(inventory, index, inventory[index]);
-
   if (value && index !== -1) {
     setInt(offset + itemIndex, "uint8", value);
   } else if (value) {

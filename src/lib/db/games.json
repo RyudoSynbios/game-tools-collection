@@ -1239,6 +1239,17 @@
     }
   },
   {
+    "id": "pokemon-colosseum",
+    "name": "Pokémon Colosseum",
+    "platformIds": ["gamecube"],
+    "tools": {
+      "saveEditor": {
+        "createdAt": "2026-11-27",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵"]
+      }
+    }
+  },
+  {
     "id": "pokemon-red-blue-and-yellow",
     "name": "Pokémon Red, Blue and Yellow",
     "platformIds": ["game-boy"],
@@ -1326,6 +1337,17 @@
         "createdAt": "2024-03-17",
         "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇫🇷", "🇩🇪"],
         "supportedFiles": ["savedat*.dat"]
+      }
+    }
+  },
+  {
+    "id": "resident-evil-4",
+    "name": "Resident Evil 4",
+    "platformIds": ["gamecube", "playstation-2"],
+    "tools": {
+      "saveEditor": {
+        "createdAt": "2026-12-20",
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇩🇪", "🇦🇺", "🇰🇷"]
       }
     }
   },
