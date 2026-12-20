@@ -271,8 +271,7 @@ export default class Canvas {
 
     if (this.layers[layer].type === "sprites") {
       const sprite = this.layers[layer].container.getChildAt(spriteIndex) as
-        | Sprite
-        | TilingSprite;
+        Sprite | TilingSprite;
 
       graphicWidth = sprite.width;
     }

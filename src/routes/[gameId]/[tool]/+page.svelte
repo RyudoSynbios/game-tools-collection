@@ -26,7 +26,11 @@
     locale,
   } from "$lib/stores";
   import { updateChecksums } from "$lib/utils/checksum";
-  import { formatPlatforms, getGame, getSupportedFiles } from "$lib/utils/db.js";
+  import {
+    formatPlatforms,
+    getGame,
+    getSupportedFiles,
+  } from "$lib/utils/db.js";
   import debug from "$lib/utils/debug";
   import { capitalize, setLocalStorage, utilsExists } from "$lib/utils/format";
   import { enrichGameJson } from "$lib/utils/parser";

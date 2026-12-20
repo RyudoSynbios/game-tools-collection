@@ -106,7 +106,7 @@ export function afterSetInt(item: Item): void {
     setInt(itemInt.offset + 0x6, "uint16", location.coordinates[0], { bigEndian: true }); // prettier-ignore
     setInt(itemInt.offset + 0x8, "uint16", location.coordinates[1], { bigEndian: true }); // prettier-ignore
     setInt(itemInt.offset + 0xa, "uint16", location.coordinates[2], { bigEndian: true }); // prettier-ignore
-    setInt(itemInt.offset + 0xc, "uint8", location.rotation); // prettier-ignore
+    setInt(itemInt.offset + 0xc, "uint8", location.orientation); // prettier-ignore
   } else if ("id" in item && item.id?.match(/fortuneDolls-/)) {
     const itemBitflags = item as ItemBitflags;
 

@@ -587,7 +587,7 @@ export async function unpackMpd(
       const scaleY = getInt(objectsOffset + i * 0x3c + 0x3c, "int32", { bigEndian: true }, dataView) / 0x10000; // prettier-ignore
       const scaleZ = getInt(objectsOffset + i * 0x3c + 0x40, "int32", { bigEndian: true }, dataView) / 0x10000; // prettier-ignore
 
-      const unknown = getInt(objectsOffset + i * 0x3c + 0x44, "uint16", { bigEndian: true }, dataView) // prettier-ignore
+      const unknown = getInt(objectsOffset + i * 0x3c + 0x44, "uint16", { bigEndian: true }, dataView); // prettier-ignore
 
       if ([0x7d0, 0x7e0, 0x7f0, 0x800].includes(unknown & 0xff0)) {
         overrideOptionsCache[objectOffset] = {

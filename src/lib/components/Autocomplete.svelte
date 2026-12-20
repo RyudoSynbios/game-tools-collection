@@ -195,11 +195,7 @@
       return;
     }
 
-    if (
-      event.key === "ArrowUp" ||
-      event.key === "ArrowDown" ||
-      event.key === "Enter"
-    ) {
+    if (["ArrowUp", "ArrowDown", "Enter"].includes(event.key)) {
       event.preventDefault();
 
       let index = -1;
@@ -222,7 +218,7 @@
 
       removeAllHover();
 
-      if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      if (["ArrowUp", "ArrowDown"].includes(event.key)) {
         if (event.key === "ArrowUp") {
           index -= 1;
 

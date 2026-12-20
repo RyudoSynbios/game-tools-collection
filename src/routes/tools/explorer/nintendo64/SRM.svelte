@@ -27,7 +27,7 @@
     currentFile = entry;
 
     $dataViewStore = new DataView(srm.root[entry.name].buffer);
-    $fileNameStore = fileName.replace('.srm', `.${entry.name}`);
+    $fileNameStore = fileName.replace(".srm", `.${entry.name}`);
     $isFileVisualizerOpen = true;
   }
 

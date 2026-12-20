@@ -1,4 +1,6 @@
 <script lang="ts">
+  import CheckIcon from "$lib/assets/Check.svelte";
+  import CloseIcon from "$lib/assets/Close.svelte";
   import InfoIcon from "$lib/assets/Info.svelte";
   import WarningIcon from "$lib/assets/Warning.svelte";
   import {
@@ -28,11 +30,17 @@
   <div
     class="gtc-message"
     class:gtc-message-debug={item.hidden}
+    class:gtc-message-error={item.mode === "error"}
     class:gtc-message-info={item.mode === "info"}
+    class:gtc-message-success={item.mode === "success"}
     class:gtc-message-warning={item.mode === "warning"}
   >
-    {#if item.mode === "info"}
+    {#if item.mode === "error"}
+      <CloseIcon />
+    {:else if item.mode === "info"}
       <InfoIcon />
+    {:else if item.mode === "success"}
+      <CheckIcon />
     {:else if item.mode === "warning"}
       <WarningIcon />
     {/if}
@@ -48,8 +56,16 @@
       @apply !bg-orange-950 !text-orange-800;
     }
 
+    &.gtc-message-error {
+      @apply bg-red-900 text-red-500;
+    }
+
     &.gtc-message-info {
       @apply bg-blue-900 text-blue-500;
+    }
+
+    &.gtc-message-success {
+      @apply bg-green-900 text-green-500;
     }
 
     &.gtc-message-warning {

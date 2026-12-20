@@ -97,10 +97,7 @@ export function overrideParseItem(item: Item): Item | ItemTab {
       return item;
     }
 
-    if (
-      "dataType" in item &&
-      ["uint16", "uint24", "uint32"].includes(item.dataType)
-    ) {
+    if ("dataType" in item && ["uint16", "uint32"].includes(item.dataType)) {
       const itemInt = item as ItemInt;
 
       itemInt.bigEndian = true;

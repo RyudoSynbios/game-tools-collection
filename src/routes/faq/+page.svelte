@@ -28,9 +28,9 @@
     </p>
     <p>
       The tools present on the site recalculate the checksums every time you
-      save, even if you don't edit anything. This can be used to make a corrupted
-      save able to be loaded by a game, but this won't fix the actual corrupted
-      data in the save file.
+      save, even if you don't edit anything. This can be used to make a
+      corrupted save able to be loaded by a game, but this won't fix the actual
+      corrupted data in the save file.
     </p>
   </Spoiler>
   <Spoiler

@@ -225,7 +225,7 @@ export default class MemoryCard {
 
         let nextClusterIndex: number | null = entry.startCluster;
 
-        while (true) {
+        while (nextClusterIndex !== 0xffffffff) {
           nextClusterIndex = this.getNextClusterIndex(nextClusterIndex);
 
           if (nextClusterIndex === null) {
@@ -386,48 +386,54 @@ export default class MemoryCard {
 
     const file = this.getFile(path);
 
-    if (file) {
-      let fileSize = 0x0;
+    if (!file) {
+      debug.error(`File "${path}" not found.`);
+      return;
+    }
 
-      file.clusters.forEach((clusterIndex) => {
-        const clusterOffset =
-          (this.superblock.allocOffset + clusterIndex) *
-          this.extras.clusterLength;
+    if (file.clusters.includes(0xffffffff)) {
+      debug.error(`"${path}" clusters are corrupted.`);
+      return;
+    }
 
-        for (let i = 0x0; i < this.superblock.pagesPerCluster; i += 0x1) {
-          const pageOffset = clusterOffset + i * this.extras.pageLength;
+    let fileSize = 0x0;
 
-          const part = new Uint8Array(
-            binary.slice(fileSize, fileSize + this.superblock.pageLength),
-          );
+    file.clusters.forEach((clusterIndex) => {
+      const clusterOffset =
+        (this.superblock.allocOffset + clusterIndex) *
+        this.extras.clusterLength;
 
-          buffer.set(part, pageOffset);
+      for (let i = 0x0; i < this.superblock.pagesPerCluster; i += 0x1) {
+        const pageOffset = clusterOffset + i * this.extras.pageLength;
 
-          if (this.extras.eccEnabled) {
-            const eccOffset = pageOffset + this.superblock.pageLength;
+        const part = new Uint8Array(
+          binary.slice(fileSize, fileSize + this.superblock.pageLength),
+        );
 
-            for (let j = 0x0; j < 0x4; j += 0x1) {
-              const data = part.slice(j * 0x80, (j + 0x1) * 0x80);
+        buffer.set(part, pageOffset);
 
-              const ecc = this.generateEcc(data);
+        if (this.extras.eccEnabled) {
+          const eccOffset = pageOffset + this.superblock.pageLength;
 
-              buffer.set(ecc, eccOffset + j * 0x3);
-            }
-          }
+          for (let j = 0x0; j < 0x4; j += 0x1) {
+            const data = part.slice(j * 0x80, (j + 0x1) * 0x80);
 
-          fileSize += part.length;
+            const ecc = this.generateEcc(data);
 
-          if (fileSize >= file.size) {
-            break;
+            buffer.set(ecc, eccOffset + j * 0x3);
           }
         }
-      });
 
-      file.dataView = new DataView(binary.buffer);
-      this.dataView = new DataView(buffer.buffer);
-    } else {
-      debug.error(`File "${path}" not found.`);
-    }
+        fileSize += part.length;
+
+        if (fileSize >= file.size) {
+          break;
+        }
+      }
+    });
+
+    file.dataView = new DataView(binary.buffer);
+    this.dataView = new DataView(buffer.buffer);
   }
 
   public unpack(): DataView {

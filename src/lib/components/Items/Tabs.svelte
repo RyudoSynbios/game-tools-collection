@@ -90,14 +90,11 @@
     }
 
     if (
-      event.key === "ArrowUp" ||
-      event.key === "ArrowRight" ||
-      event.key === "ArrowDown" ||
-      event.key === "ArrowLeft"
+      ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"].includes(event.key)
     ) {
       event.preventDefault();
 
-      if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      if (["ArrowUp", "ArrowLeft"].includes(event.key)) {
         handleTabClick(getPreviousEnabledTab());
       } else if (event.key === "ArrowRight" || event.key === "ArrowDown") {
         handleTabClick(getNextEnabledTab());

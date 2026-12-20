@@ -20,11 +20,15 @@ test.describe(game, () => {
   defaultTests(game, ["nintendo-entertainment-system"]);
 
   test("should not load an empty standard save", async () => {
-    await saveShouldBeRejected(`${game}/nintendo-entertainment-system/empty.sav`);
+    await saveShouldBeRejected(
+      `${game}/nintendo-entertainment-system/empty.sav`,
+    );
   });
 
   test("should not load a deleted standard save", async () => {
-    await saveShouldBeRejected(`${game}/nintendo-entertainment-system/deleted.sav`);
+    await saveShouldBeRejected(
+      `${game}/nintendo-entertainment-system/deleted.sav`,
+    );
   });
 
   // prettier-ignore

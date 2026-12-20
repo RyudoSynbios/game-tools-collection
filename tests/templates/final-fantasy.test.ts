@@ -20,7 +20,9 @@ test.describe(game, () => {
   defaultTests(game, ["nintendo-entertainment-system"]);
 
   test("should not load an empty standard save", async () => {
-    await saveShouldBeRejected(`${game}/nintendo-entertainment-system/empty.sav`);
+    await saveShouldBeRejected(
+      `${game}/nintendo-entertainment-system/empty.sav`,
+    );
   });
 
   // prettier-ignore

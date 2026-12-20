@@ -32,9 +32,7 @@
 
   function handleSearchTypeChange(event: Event): void {
     $searchType = (event.target as HTMLInputElement).value as
-      | DataTypeUInt
-      | "aob"
-      | "float32";
+      DataTypeUInt | "aob" | "float32";
   }
 
   searchType.subscribe(() => {

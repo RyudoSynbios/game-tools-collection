@@ -1,3 +1,6 @@
+export type WithRequired<T, K extends keyof T> = Omit<T, K> &
+  Required<Pick<T, K>>;
+
 export type Color = [number, number, number, number];
 
 export type ColorType =
@@ -80,19 +83,10 @@ export type ResourceGroups = { name: string; options: number[] }[];
 export type ResourceLabels = { [key: number]: string };
 
 export type StringEncoding =
-  | "nintendo64Mpk"
-  | "shiftJis"
-  | "windows31J"
-  | "windows1252";
+  "nintendo64Mpk" | "shiftJis" | "windows31J" | "windows1252";
 
 export type TimeUnit =
-  | "milliseconds"
-  | "seconds"
-  | "minutes"
-  | "hours"
-  | "day"
-  | "month"
-  | "year";
+  "milliseconds" | "seconds" | "minutes" | "hours" | "day" | "month" | "year";
 
 export type Validator = { [key: number]: number[] };
 
@@ -276,9 +270,7 @@ export interface ItemContainer {
   noMargin?: boolean;
   hidden?: boolean;
   disableSubinstanceIf?:
-    | ItemIntCondition
-    | LogicalOperator<ItemIntCondition>
-    | string;
+    ItemIntCondition | LogicalOperator<ItemIntCondition> | string;
   prependSubinstance?: ItemTab[];
   items: Item[];
   appendSubinstance?: ItemTab[];
@@ -357,7 +349,7 @@ export interface ItemIntCondition {
 export interface ItemMessage {
   id?: string;
   type: "message";
-  mode: "info" | "warning";
+  mode: "error" | "info" | "success" | "warning";
   message: string;
   hidden?: boolean;
   parent?: ParentItem;

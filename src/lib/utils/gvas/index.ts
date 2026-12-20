@@ -21,21 +21,12 @@ export enum PropertyType {
 }
 
 export type ArrayProperty = (
-  | boolean
-  | bigint
-  | number
-  | string
-  | StructProperty
+  boolean | bigint | number | string | StructProperty
 )[];
 export type MapProperty = Map<string, boolean | number | StructProperty>;
 export type StructProperty = {
   [key: string]:
-    | boolean
-    | number
-    | string
-    | ArrayProperty
-    | MapProperty
-    | StructProperty;
+    boolean | number | string | ArrayProperty | MapProperty | StructProperty;
 };
 
 export type Json = StructProperty;

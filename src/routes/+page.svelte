@@ -94,15 +94,15 @@
     <p>This website offers various tools for many games.</p>
     <p>
       <strong>Save Editors</strong> allow you to edit your save files to customize
-      your adventure by changing various stats or to unlock certain items/modes.
-      They can also repair corrupted save files. Be aware that most editors were
-      developped with saves generated with Retroarch cores. If you use other emulators,
-      your file may not be recognized.
+      your adventure by changing various stats or to unlock certain items/modes. They
+      can also repair corrupted save files. Be aware that most editors were developped
+      with saves generated with Retroarch cores. If you use other emulators, your
+      file may not be recognized.
     </p>
     <p>
       <strong>Rom Editors</strong> are more complex as you can modify the game itself
-      by manipulating enemy behavior, change item stats, customize maps, rewrite
-      dialogs, etc.
+      by manipulating enemy behavior, change item stats, customize maps, rewrite dialogs,
+      etc.
     </p>
     <p>
       <strong>Randomizers</strong>, as their name suggests, can randomize

@@ -38,10 +38,10 @@ import { hdParseItemAdapter } from "./utils/hd";
 import { itemQuantites, letterList } from "./utils/resource";
 
 export function setGamePlatform(dataView: DataView, fileName: string): void {
-  if (fileName === "zeldaTp.dat") {
-    gamePlatform.set(1);
-  } else if (fileName.match(/^ZTP([0-9]+).dat$/)) {
+  if (fileName.match(/^ZTP([0-9]+).dat$/)) {
     gamePlatform.set(2);
+  } else if (fileName === "zeldaTp.dat") {
+    gamePlatform.set(1);
   } else {
     gamePlatform.set(0);
   }
