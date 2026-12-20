@@ -17,12 +17,29 @@ const template: GameJson = {
         usa_canada_korea: { 0x0: [0x47, 0x5a, 0x4c, 0x45, 0x30, 0x31] }, // "GZLE01"
         japan: { 0x0: [0x47, 0x5a, 0x4c, 0x4a, 0x30, 0x31] }, // "GZLJ01"
       },
+      wiiu: {
+        europe_usa_japan_australia: true,
+      },
     },
     text: "Drag 'n' drop here or click to add a save file.",
     error: "Not a valid save file.",
   },
   items: [
     {
+      id: "checksumSystem",
+      name: "HD Checksum System",
+      offset: 0x434a,
+      type: "checksum",
+      dataType: "uint32",
+      bigEndian: true,
+      control: {
+        offsetStart: 0x2048,
+        offsetEnd: 0x238a,
+      },
+      disabled: true,
+    },
+    {
+      id: "slots",
       length: 0x770,
       type: "container",
       instanceType: "tabs",
@@ -37,6 +54,7 @@ const template: GameJson = {
       },
       items: [
         {
+          id: "checksum",
           name: "Checksum",
           offset: 0x27b0,
           type: "checksum",
@@ -84,6 +102,19 @@ const template: GameJson = {
                               dataType: "bit",
                               bit: 0,
                               resource: "progressions",
+                            },
+                            {
+                              id: "mode",
+                              name: "Mode",
+                              offset: 0x400a,
+                              type: "variable",
+                              dataType: "uint8",
+                              resource: "modes",
+                              overrideShift: {
+                                parent: 1,
+                                shift: 0x10,
+                              },
+                              hidden: true,
                             },
                             {
                               name: "Death Count",
@@ -169,6 +200,7 @@ const template: GameJson = {
                               dataType: "uint16",
                               bigEndian: true,
                               max: 3,
+                              test: true,
                             },
                             {
                               id: "magic",
@@ -287,11 +319,12 @@ const template: GameJson = {
                       ],
                     },
                     {
+                      id: "worldMapOg",
                       name: "World Map",
                       flex: true,
                       items: [
                         {
-                          name: "Visited",
+                          name: "Explored",
                           type: "bitflags",
                           flags: worldMapLocations.map((location, index) => ({
                             offset: 0x2147 + index,
@@ -307,6 +340,42 @@ const template: GameJson = {
                           type: "bitflags",
                           flags: worldMapLocations.map((location, index) => ({
                             offset: 0x2147 + index,
+                            bit: 0,
+                            label: location,
+                            separator:
+                              index % 7 === 6 &&
+                              index !== worldMapLocations.length - 1,
+                          })),
+                        },
+                      ],
+                    },
+                    {
+                      id: "worldMapHd",
+                      name: "World Map",
+                      flex: true,
+                      hidden: true,
+                      items: [
+                        {
+                          name: "Explored",
+                          type: "bitflags",
+                          flags: worldMapLocations.map((location, index) => ({
+                            offset: 0x2147 + index,
+                            bit: 0,
+                            label: location,
+                            separator:
+                              index % 7 === 6 &&
+                              index !== worldMapLocations.length - 1,
+                          })),
+                        },
+                        {
+                          name: "Identified",
+                          type: "bitflags",
+                          overrideShift: {
+                            parent: 1,
+                            shift: 0xdc,
+                          },
+                          flags: worldMapLocations.map((location, index) => ({
+                            offset: 0x40cd + index * 0x4,
                             bit: 0,
                             label: location,
                             separator:
@@ -498,6 +567,7 @@ const template: GameJson = {
                                   off: 0xff,
                                 },
                                 {
+                                  id: "sailOg",
                                   name: "Sail",
                                   offset: 0x2085,
                                   type: "variable",
@@ -546,6 +616,7 @@ const template: GameJson = {
                                   off: 0xff,
                                 },
                                 {
+                                  id: "tingleTuner",
                                   name: "Tingle Tuner",
                                   offset: 0x208b,
                                   type: "variable",
@@ -620,6 +691,15 @@ const template: GameJson = {
                                   flex: true,
                                   items: [
                                     {
+                                      id: "sailHd",
+                                      name: "Sail",
+                                      offset: 0x2085,
+                                      type: "variable",
+                                      dataType: "uint8",
+                                      resource: "sails",
+                                      hidden: true,
+                                    },
+                                    {
                                       name: "Picto Box",
                                       offset: 0x208c,
                                       type: "variable",
@@ -683,6 +763,7 @@ const template: GameJson = {
                                       mode: "time",
                                       items: [
                                         {
+                                          id: "forestWaterTimer",
                                           offset: 0x20ae,
                                           type: "variable",
                                           dataType: "uint16",
@@ -1152,6 +1233,9 @@ const template: GameJson = {
                     seaChartFragment(0x0),
                     seaChartFragment(0x1),
                     seaChartFragment(0x2),
+                    seaChartFragment(0x0, true),
+                    seaChartFragment(0x1, true),
+                    seaChartFragment(0x2, true),
                   ],
                 },
               ],
@@ -1698,6 +1782,7 @@ const template: GameJson = {
                             { offset: 0x23d3, bit: 2, label: "<b>Outset Island:</b> Digged by the giant black pig" },
                             { offset: 0x2592, bit: 4, label: "<b>Outset Island:</b> Inside a chest in the Savage Labyrinth", separator: true },
                             { offset: 0x23d2, bit: 0, label: "<b>Headstone Island:</b> At the summit of the island using a seagull", separator: true },
+                            { offset: 0x213a, bit: 7, label: "<b>Two-Eye Reef:</b> Treasure Chart 46", separator: true, hidden: true },
                             { offset: 0x23bf, bit: 0, label: "<b>Angular Isles:</b> Inside a chest" },
                             { offset: 0x2139, bit: 1, label: "<b>Angular Isles:</b> Treasure Chart 15", separator: true },
                             { offset: 0x2527, bit: 1, label: "<b>Five-Star Isles:</b> Inside a chest in a submarine" },
@@ -2527,10 +2612,10 @@ const template: GameJson = {
       0x3c: "60",
       0x63: "99",
     },
-    maxRupees: {
-      0x0: "200",
-      0x1: "1000",
-      0x2: "5000",
+    maxRupees: "getWalletNames()",
+    modes: {
+      0x0: "Normal Mode",
+      0x1: "Hero Mode",
     },
     pictoBoxes: {
       0x23: "Picto Box",
@@ -2558,6 +2643,11 @@ const template: GameJson = {
       0x1e: "Quiver",
       0x3c: "Big Quiver",
       0x63: "Giant Quiver",
+    },
+    sails: {
+      0x77: "Swift Sail",
+      0x78: "Sail",
+      0xff: "-",
     },
     shields: {
       0x3b: "Hero's Shield",
@@ -2647,6 +2737,7 @@ const template: GameJson = {
     pictoBoxes: [0xff],
     powerBracelets: [0xff],
     shields: [0xff],
+    sails: [0xff, 0x78, 0x77],
     spoilItems: [0xff],
     swords: [0xff],
     windDirections: [0xc0, 0xe0, 0x0, 0x20, 0x40, 0x60, 0x80, 0xa0],

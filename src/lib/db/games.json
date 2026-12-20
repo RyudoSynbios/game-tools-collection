@@ -1009,11 +1009,13 @@
   {
     "id": "legend-of-zelda-the-the-wind-waker",
     "name": "Legend of Zelda, The: The Wind Waker",
-    "platformIds": ["gamecube"],
+    "platformIds": ["gamecube", "wiiu"],
     "tools": {
       "saveEditor": {
         "createdAt": "2026-07-31",
-        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇨🇦", "🇰🇷"]
+        "regions": ["🇪🇺", "🇺🇸", "🇯🇵", "🇦🇺", "🇨🇦", "🇰🇷"],
+        "compatibilities": ["Legend of Zelda, The: The Wind Waker HD"],
+        "supportedFiles": ["cking.sav"]
       }
     }
   },

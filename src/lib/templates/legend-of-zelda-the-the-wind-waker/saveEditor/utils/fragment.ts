@@ -2,9 +2,9 @@ import { bitToOffset } from "$lib/utils/bytes";
 
 import type { ItemBitflags, ItemTab } from "$lib/types";
 
-import { treasureCharts } from "./resource";
+import { hdTreasureCharts, treasureCharts } from "./resource";
 
-export function seaChartFragment(type: number): ItemTab {
+export function seaChartFragment(type: number, hd = false): ItemTab {
   let name = "";
 
   switch (type) {
@@ -19,14 +19,18 @@ export function seaChartFragment(type: number): ItemTab {
       break;
   }
 
+  const charts = hd ? hdTreasureCharts : treasureCharts;
+
   return {
+    id: `seaCharts${hd ? "Hd" : "Og"}`,
     name,
     flex: true,
+    hidden: hd,
     items: [
       {
         name: "Obtained",
         type: "bitflags",
-        flags: treasureCharts
+        flags: charts
           .filter((chart) => chart.type === type)
           .map((chart) => ({
             offset: 0x2117 + bitToOffset(chart.index),
@@ -38,7 +42,7 @@ export function seaChartFragment(type: number): ItemTab {
         name: "Opened",
         type: "bitflags",
         hidden: true,
-        flags: treasureCharts
+        flags: charts
           .filter((chart) => chart.type === type)
           .map((chart) => ({
             offset: 0x2127 + bitToOffset(chart.index),
@@ -51,7 +55,7 @@ export function seaChartFragment(type: number): ItemTab {
             {
               name: "Deciphered",
               type: "bitflags",
-              flags: treasureCharts
+              flags: charts
                 .filter((chart) => chart.type === type)
                 .map((chart) => ({
                   offset: 0x2188 + bitToOffset(chart.index - 0x18),
@@ -67,7 +71,7 @@ export function seaChartFragment(type: number): ItemTab {
               id: `treasureCharts-${type}`,
               name: "Found",
               type: "bitflags",
-              flags: treasureCharts
+              flags: charts
                 .filter((chart) => chart.type === type)
                 .map((chart) => ({
                   offset: 0x2137 + bitToOffset(chart.index),

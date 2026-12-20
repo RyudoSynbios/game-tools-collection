@@ -1,14 +1,16 @@
 import Long from "long";
 import { get } from "svelte/store";
 
-import { gameRegion } from "$lib/stores";
+import { gamePlatform, gameRegion } from "$lib/stores";
 import {
   checkNextHiddenFlags,
+  getBigInt,
   getInt,
   getString,
   setInt,
   setString,
 } from "$lib/utils/bytes";
+import { formatChecksum, generateCrcCcitt } from "$lib/utils/checksum";
 import { getClosestItem } from "$lib/utils/parser";
 
 import type {
@@ -17,13 +19,35 @@ import type {
   ItemBitflagChecked,
   ItemBitflags,
   ItemChecksum,
+  ItemContainer,
   ItemInt,
   ItemString,
+  Resource,
 } from "$lib/types";
 
+import { getHDChecksumData, hdParseItemAdapter } from "./utils/hd";
 import { itemQuantites, locationList } from "./utils/resource";
 
+export function setGamePlatform(dataView: DataView, fileName: string): void {
+  if (fileName === "cking.sav") {
+    gamePlatform.set(1);
+  } else {
+    gamePlatform.set(0);
+  }
+}
+
+export function initShifts(shifts: number[]): number[] {
+  const $gamePlatform = get(gamePlatform);
+
+  if ($gamePlatform === 1) {
+    return [...shifts, -0x2048];
+  }
+
+  return shifts;
+}
+
 export function overrideParseItem(item: Item): Item {
+  const $gamePlatform = get(gamePlatform);
   const $gameRegion = get(gameRegion);
 
   if ("id" in item && item.id === "name" && $gameRegion === 2) {
@@ -33,21 +57,42 @@ export function overrideParseItem(item: Item): Item {
     itemString.encoding = "windows31J";
     itemString.regex =
       "[ ,.0-9A-Za-z\u30fc\u30a1-\u30f3\u3041-\u308d\u308f\u3092\u3093]";
-
-    return itemString;
   }
+
+  if ($gamePlatform === 1) {
+    hdParseItemAdapter(item);
+  }
+
   return item;
+}
+
+export function overrideParseContainerItemsShifts(
+  item: ItemContainer,
+  shifts: number[],
+  index: number,
+): [boolean, number[] | undefined] {
+  const $gamePlatform = get(gamePlatform);
+
+  if (item.id === "slots" && $gamePlatform === 1) {
+    const int = getBigInt(0x18 + index * item.length, "uint64");
+
+    if (!int) {
+      return [true, [-1]];
+    }
+  }
+
+  return [false, undefined];
 }
 
 export function overrideItem(item: Item): Item {
   if ("id" in item && item.id === "valueRupees") {
     const itemInt = item as ItemInt;
 
-    const { shift, maxValues } = itemQuantites.rupees;
+    const { shift } = itemQuantites.rupees;
 
     const upgrade = getInt(itemInt.offset + shift, "uint8");
 
-    itemInt.max = maxValues[upgrade];
+    itemInt.max = getMaxValues("rupees", upgrade);
   } else if ("id" in item && item.id === "magic") {
     const itemInt = item as ItemInt;
 
@@ -214,7 +259,9 @@ export function overrideSetInt(
 }
 
 export function afterSetInt(item: Item, flag: ItemBitflag): void {
-  if ("id" in item && item.id === "name") {
+  const $gamePlatform = get(gamePlatform);
+
+  if ("id" in item && item.id === "name" && $gamePlatform === 0) {
     const itemString = item as ItemString;
 
     const int = getInt(itemString.offset, "uint8");
@@ -227,7 +274,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
   } else if ("id" in item && item.id === "maxRupees") {
     const itemInt = item as ItemInt;
 
-    const { shift, maxValues } = itemQuantites.rupees;
+    const { shift } = itemQuantites.rupees;
 
     let value = getInt(itemInt.offset - shift, "uint16", {
       bigEndian: true,
@@ -235,7 +282,7 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
 
     const upgrade = getInt(itemInt.offset, "uint8");
 
-    value = Math.min(value, maxValues[upgrade]);
+    value = Math.min(value, getMaxValues("rupees", upgrade));
 
     setInt(itemInt.offset - shift, "uint16", value, {
       bigEndian: true,
@@ -324,7 +371,15 @@ export function afterSetInt(item: Item, flag: ItemBitflag): void {
   }
 }
 
-export function generateChecksum(item: ItemChecksum): bigint {
+export function generateChecksum(item: ItemChecksum): number | bigint {
+  if (item.id === "checksumSystem") {
+    const dataView = getHDChecksumData();
+
+    const checksum = generateCrcCcitt(item, dataView) ^ 0xffffffff;
+
+    return formatChecksum(checksum, item.dataType);
+  }
+
   let high = 0x0;
   let low = 0x0;
 
@@ -348,4 +403,22 @@ function getDayTime(offset: number, type: string): number {
   time = Math.round((time - hours) * 60);
 
   return time;
+}
+
+function getMaxValues(type: string, index: number): number {
+  const $gamePlatform = get(gamePlatform);
+
+  return itemQuantites[type].maxValues[$gamePlatform][index];
+}
+
+export function getWalletNames(type: string) {
+  const $gamePlatform = get(gamePlatform);
+
+  const names: Resource = {};
+
+  itemQuantites.rupees.maxValues[$gamePlatform].forEach((value, index) => {
+    names[index] = `${value}`;
+  });
+
+  return names;
 }
